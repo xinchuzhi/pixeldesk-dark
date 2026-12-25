@@ -14,6 +14,8 @@
 
 *A cozy, interactive dark pixel crab workspace that sleeps, wakes up, types your custom greeting, and blushes with floating hearts when you pet it.*
 
+**Official Creator Afdian / 创作者爱发电主页**：https://ifdian.net/a/yesmola
+
 </div>
 
 ---

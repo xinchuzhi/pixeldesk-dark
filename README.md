@@ -5,7 +5,7 @@
 **Retro Pixel Crab Dark Workspace Suite · 8 Platforms · Live Customizer**
 
 [![Live Customizer](https://img.shields.io/badge/✨_Try_Live_Customizer-Type_Your_Name!-D97757?style=for-the-badge)](https://xinchuzhi.github.io/pixeldesk-dark/)
-[![Get Pro Pack](https://img.shields.io/badge/🛒_Get_Pro_Full_Suite-$5.99_/_¥19.9-F2C478?style=for-the-badge&labelColor=1B1918)](https://gumroad.com/l/pixeldesk-dark-pro)
+[![Get Pro Pack](https://img.shields.io/badge/🛒_Get_Pro_Full_Suite-$1.99+_/_¥4.9-F2C478?style=for-the-badge&labelColor=1B1918)](https://gumroad.com/l/pixeldesk-dark-pro)
 [![Chinese README](https://img.shields.io/badge/中文文档-简体中文-76C686?style=for-the-badge&labelColor=1B1918)](README.zh-CN.md)
 
 <br/>
@@ -52,7 +52,7 @@ Includes **1-click install** (`Install-PixelCrab-Cursors.bat`) and **1-click res
 
 ## 🆓 Free Starter vs 🔥 Pro Full 8-Platform Suite
 
-| Feature | Free Starter (`GitHub`) | Pro Full Suite (`$5.99` / `¥19.9`) |
+| Feature | Free Starter (`GitHub`) | Pro Full Suite (`$1.99+` / `¥4.9`) |
 | :--- | :---: | :---: |
 | Live Web Customizer Preview (All 4 Palettes) | ✅ | ✅ |
 | Free Terracotta Desktop PNG (with subtle badge) | ✅ | ✅ Watermark-Free |
@@ -68,9 +68,9 @@ Includes **1-click install** (`Install-PixelCrab-Cursors.bat`) and **1-click res
 
 ### 👉 Ready to Upgrade Your Entire Setup?
 
-[![Buy on Gumroad](https://img.shields.io/badge/🌍_Buy_Pro_on_Gumroad-$5.99_One--Time-D97757?style=for-the-badge)](https://gumroad.com/l/pixeldesk-dark-pro)
+[![Buy on Gumroad](https://img.shields.io/badge/🌍_Buy_Pro_on_Gumroad-$1.99+_Pay_What_You_Want-D97757?style=for-the-badge)](https://gumroad.com/l/pixeldesk-dark-pro)
 [![Support on Ko-fi](https://img.shields.io/badge/☕_Support_on_Ko--fi-Tip_or_Shop-F2C478?style=for-the-badge&labelColor=1B1918)](https://ko-fi.com/pixeldesk)
-[![Afdian CN](https://img.shields.io/badge/🇨🇳_国内购买_/_爱发电-¥19.9_自动发货-76C686?style=for-the-badge&labelColor=1B1918)](https://afdian.com/a/pixeldesk-dark)
+[![Afdian CN](https://img.shields.io/badge/🇨🇳_国内购买_/_爱发电-¥4.9_自动发货-76C686?style=for-the-badge&labelColor=1B1918)](https://afdian.com/a/pixeldesk-dark)
 
 </div>
 

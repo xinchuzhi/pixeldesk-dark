@@ -213,7 +213,7 @@
       <button class="btn" id="langBtn">中文 / EN</button>
       <a class="btn" href="#cursors" data-i18n="navCursors">15 Cursors</a>
       <a class="btn" href="#pricing" data-i18n="navPricing">Free vs Pro</a>
-      <button class="btn btn-pro" id="navProBtn" data-i18n="navGetPro">Unlock Pro · $1.99+ / ¥4.9</button>
+      <button class="btn btn-pro" id="navProBtn" data-i18n="navGetPro">Unlock Pro · $1.99+ / ¥5</button>
     </div>
   </div>
 </nav>
@@ -317,7 +317,7 @@
     <div class="cursor-grid" id="cursorGrid"></div>
     <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
       <a class="btn" id="freeCursorLink" href="https://github.com/xinchuzhi/pixeldesk-dark/releases/latest" target="_blank" data-i18n="btnFreeCur">⬇ Download Free 3-State Cursors (GitHub Release)</a>
-      <button class="btn btn-pro" id="btnProCur" data-i18n="btnProCur">🔒 Get All 15 Animated Cursors in Pro ($1.99+ / ¥4.9)</button>
+      <button class="btn btn-pro" id="btnProCur" data-i18n="btnProCur">🔒 Get All 15 Animated Cursors in Pro ($1.99+ / ¥5)</button>
     </div>
   </section>
 
@@ -343,7 +343,7 @@
       <div class="plan pro">
         <div>
           <h3 data-i18n="proPlanTitle">PixelDesk Dark Pro · Full 8-Platform Suite</h3>
-          <div class="price">$1.99+ <span style="font-size:16px;color:var(--muted);">/ ¥4.9 RMB</span></div>
+          <div class="price">$1.99+ <span style="font-size:16px;color:var(--muted);">/ ¥5 RMB</span></div>
           <ul class="feat-list">
             <li>🔥 <span data-i18n="p1">Unlimited watermark-free exports (Desktop / iPhone / iPad / Watch)</span></li>
             <li>🔥 <span data-i18n="p2">All 4 developer palettes (Terracotta / Matcha / Violet / Cream)</span></li>
@@ -377,7 +377,7 @@
     <p data-i18n="mDesc">One-time payment. Instant automatic download of the complete 8-platform Pro ZIP + unlimited offline customizer + 15 animated cursors.</p>
     <div class="pay-btns">
       <a class="btn btn-pro" id="linkGumroad" href="#" target="_blank">🌍 Buy on Gumroad ($1.99+)</a>
-      <a class="btn btn-pro" id="linkCnPay" href="#" target="_blank">🇨🇳 爱发电 / 国内购买 (¥4.9)</a>
+      <a class="btn btn-pro" id="linkCnPay" href="#" target="_blank">🇨🇳 爱发电 / 国内购买 (¥5)</a>
     </div>
     <div style="margin-bottom:14px;">
       <a class="btn" id="linkKofi" href="#" target="_blank" style="width:100%;">☕ Support / Tip on Ko-fi</a>
@@ -400,7 +400,7 @@
 const STORE_CONFIG = {
   gumroadUrl: "https://gumroad.com/l/pixeldesk-dark-pro",
   kofiUrl: "https://ko-fi.com/pixeldesk",
-  cnPayUrl: "https://afdian.com/a/pixeldesk-dark",
+  cnPayUrl: "https://ifdian.net/a/yesmola",
   offlineProMode: false,
   validKeyHashes: ["c6a5b89f576474fbf4806c16905a5201633dba7c6fba68021bfbb49392a34bfb", "3c2bbcacc05080e8ca82ab6690b1e2a078a08a505b72eb68b4bae6bb4308c8fb", "89ff40cf1abdd0cf394840f29af8b0b6b756642d036705849f05a50f371fff38", "f40301126b5c2c4dadab39e277c6881cdff2bdd91f053e7fd00b239de1a59d5f", "2a1ae61cb217333e6ababcdda3b48d972698304fa39b2301357082f0ecc48780", "1809bb89dc52a58b2c5d52c2aef403cf710f5e0cd17c6ffe5d1991b2f89d90a3", "6f1f643f04e219e4802cc72e9e723c2a46d22df8f2de8d34be086498312d0efb", "810d0660bef72152bcaeed5fd3429a5f94cbb2762c052ec3df8d9022ace1e1d0", "1d227eb9589a3d441bcf6cf104d913abea34062617d0634143bae42936a1b041", "34b09499b2f2f8e1e7c96893019cb4c9d4e5bee8071bdf832b2c738cc0f67a81", "404fc0b8f78b7c2c7f200677c6daca6171e48a9f26478babca8b9ecc4cb071c9", "6a078c0fc599487f9fb136fae788a217d2160f5e766d825196262a05f5b84ec0", "bb3d1a8a44e2608c519a7c76315d24799d7a450be16108f271ad6fda88ee76e5", "b0ef1d657df1dfdbf3c1fd0439fd1fa82f1acb7922b3f5c1dc5c6c55fc913c7e", "b33c115869a42ded8210f04a70f991cb81bc9d6242fd59e633635f6ea329dd8e", "350f74a1210379d6ed778346c2006a7b2bec399df1b5afe3ff56fd08257ae55e", "d49bc5d29230bbb01f5e0202e8911fcf6e1393ddbcd4853d4d1ca1c4cff0a129", "720e80206b7094bff63687de47661b1aae008089e1725a63d7eb9858ab8685ed", "d4c5f20e37f014d30ba1f1e6239e45d750886db0e6ec92c3f1cb1bc7062f66f4", "c4bae394791ba4fb0a1be71046ca7bf4ef6ab22c819653af82295a9d86346aae"]
 };
@@ -466,7 +466,7 @@ const ZLG = ["#####","...#.","..#..",".#...","#####"];
 
 const I18N = {
   en: {
-    navCursors: "15 Cursors", navPricing: "Free vs Pro", navGetPro: "Unlock Pro · $1.99+ / ¥4.9",
+    navCursors: "15 Cursors", navPricing: "Free vs Pro", navGetPro: "Unlock Pro · $1.99+ / ¥5",
     heroPill: "RETRO PIXEL CRAB · 8-PLATFORM DARK WORKSPACE SUITE",
     heroTitle: 'Type Your Name. Watch the <span>Pixel Crab</span> Code It Live.',
     heroSub: "Customize your greeting, tagline, icon boxes & 4 developer palettes in real time. Export for Windows Lively Wallpaper, 15 Animated Cursors, Antigravity, Edge/Chrome, iPhone Live Lock Screen, iPad & Apple Watch.",
@@ -480,7 +480,7 @@ const I18N = {
     curTitle: "15 Animated Windows Pixel Crab Cursors",
     curSub: "Hover any card to preview the cursor state. Includes 1-click Windows installer & 1-click restore to default cursors.",
     btnFreeCur: "⬇ Download Free 3-State Cursors (GitHub Release)",
-    btnProCur: "🔒 Get All 15 Animated Cursors in Pro ($1.99+ / ¥4.9)",
+    btnProCur: "🔒 Get All 15 Animated Cursors in Pro ($1.99+ / ¥5)",
     priceTitle: "Simple One-Time Pricing · Free Starter vs Pro Full Suite",
     priceSub: "Try everything live right here first. Upgrade once for lifetime access, watermark-free exports, and all 8 platforms.",
     freePlanTitle: "Free Starter Pack", proPlanTitle: "PixelDesk Dark Pro · Full 8-Platform Suite",
@@ -494,7 +494,7 @@ const I18N = {
     mKeyLbl: "Already purchased a Pro License Key? Enter it below to unlock this page:", mKeyBtn: "Unlock"
   },
   zh: {
-    navCursors: "15 态鼠标指针", navPricing: "免费 vs Pro", navGetPro: "解锁 Pro · ¥4.9 / $1.99+",
+    navCursors: "15 态鼠标指针", navPricing: "免费 vs Pro", navGetPro: "解锁 Pro · ¥5 / $1.99+",
     heroPill: "复古像素小蟹 · 8 端统一暗夜工作台套件",
     heroTitle: '输入你的名字，看<span>像素小蟹</span>现场敲出来',
     heroSub: "在线实时自定义昵称、座右铭、桌面分区框标题与 4 套高颜值配色。一键导出 Windows 动态交互桌面、15 态动态鼠标、Antigravity 打字机主题、Edge/Chrome、iPhone 实况锁屏、iPad 与 Apple Watch 全家桶。",
@@ -508,7 +508,7 @@ const I18N = {
     curTitle: "15 态全动态像素小蟹 Windows 鼠标指针",
     curSub: "把鼠标移到每个卡片上即可试玩对应形态。附带双击一键启用 + 双击一键还原系统默认指针脚本。",
     btnFreeCur: "⬇ 免费下载 3 态鼠标体验包（GitHub）",
-    btnProCur: "🔒 解锁全套 15 态动态鼠标指针（¥4.9 / $1.99+）",
+    btnProCur: "🔒 解锁全套 15 态动态鼠标指针（¥5 / $1.99+）",
     priceTitle: "一次买断，永久使用 · 免费体验版 vs Pro 全家桶",
     priceSub: "先在这里免费在线输入名字试玩到满意，再决定是否升级 Pro 解锁全套 8 端无水印定制导出。",
     freePlanTitle: "Free 免费体验版", proPlanTitle: "PixelDesk Dark Pro · 8 端完整商业版",

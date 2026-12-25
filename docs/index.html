@@ -474,7 +474,7 @@ const I18N = {
     lblName: "Your Name ( > hello, ___ )", lblTagline: "Tagline / Motto",
     lblTopL: "Top Bar Left", lblTopR: "Top Bar Right", lblZone1: "Top Box Title", lblZone2: "Bottom Box Title",
     lblTheme: "Color Palette (All 4 Live Preview)", lblZones: "Show Icon Boxes", lblClock: "Live Clock",
-    btnFreePng: "⬇ Free Desktop PNG (Sample)", btnProPng: "🔒 Export Clean PNG (Current Device)",
+    btnFreePng: "⬇ Free Desktop PNG (Watermarked)", btnProPng: "🔒 Export Clean PNG (Current Device)",
     btnProLively: "🔒 Export Custom Lively Live HTML", btnProAgy: "🔒 Export Antigravity Typewriter SVGs",
     btnUnlock: "🔑 Unlock Pro / Enter Key",
     curTitle: "15 Animated Windows Pixel Crab Cursors",
@@ -502,7 +502,7 @@ const I18N = {
     lblName: "你的昵称 ( > hello, ___ )", lblTagline: "副标 / 座右铭",
     lblTopL: "桌面顶栏左侧标题", lblTopR: "桌面顶栏右侧提醒", lblZone1: "左上图标框标题", lblZone2: "左下图标框标题",
     lblTheme: "4 套商业配色（全部可实时预览）", lblZones: "显示左侧图标分区框", lblClock: "显示右上实时时钟",
-    btnFreePng: "⬇ 免费下载基础桌面图（带微标）", btnProPng: "🔒 导出无水印高清 PNG（当前设备）",
+    btnFreePng: "⬇ 免费下载体验图（带水印）", btnProPng: "🔒 导出无水印高清 PNG（当前设备）",
     btnProLively: "🔒 导出定制版 Lively 动态桌面 HTML", btnProAgy: "🔒 导出定制版 Antigravity 打字机 SVG",
     btnUnlock: "🔑 解锁 Pro / 输入兑换码",
     curTitle: "15 态全动态像素小蟹 Windows 鼠标指针",
@@ -512,7 +512,7 @@ const I18N = {
     priceTitle: "一次买断，永久使用 · 免费体验版 vs Pro 全家桶",
     priceSub: "先在这里免费在线输入名字试玩到满意，再决定是否升级 Pro 解锁全套 8 端无水印定制导出。",
     freePlanTitle: "Free 免费体验版", proPlanTitle: "PixelDesk Dark Pro · 8 端完整商业版",
-    f1: "网页在线自定义实时预览（4 套配色均可预览）", f2: "免费导出经典暖陶橙桌面静态图（带右下角微标）",
+    f1: "网页在线自定义实时预览（4 套配色均可预览）", f2: "免费导出经典暖陶橙桌面静态图（带水印）",
     f3: "Windows Lively 免费体验版动态桌面", f4: "3 态像素小蟹动态鼠标体验包（正常 / 忙碌 / 手形点击）",
     p1: "全端无水印高清 PNG 无限导出（桌面 / iPhone / iPad / Watch）", p2: "解锁全部 4 套配色（暖陶橙 / 抹茶绿 / 赛博紫 / 奶油杏）",
     p3: "完整 15 态动态像素小蟹 Windows 鼠标指针 + 一键安装与还原", p4: "支持软件面板改字的 Lively Pro 动态桌面 + Antigravity 打字机主题",
@@ -745,7 +745,7 @@ function renderScene(targetCtx, W, H, dev, tSec, petT, watermark) {
     if (watermark) {
       targetCtx.font = '400 15px Consolas, monospace';
       targetCtx.fillStyle = C.borderDim;
-      const wm = "pixeldesk-dark · free preview";
+      const wm = "yesmola · pixeldesk-dark";
       targetCtx.fillText(wm, sx1 - 24 - targetCtx.measureText(wm).width, sy1 - 30);
     }
   } else if (dev === "iphone") {

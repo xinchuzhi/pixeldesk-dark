@@ -1,0 +1,11 @@
+{
+  "AppVersion": "2.2.1.0",
+  "Title": "PixelDesk Dark Free Demo",
+  "Thumbnail": "preview.png",
+  "Preview": "preview.png",
+  "Desc": "Free starter demo (fixed greeting). Upgrade to Pro for custom name, tagline, 4 palettes & Lively live controls.",
+  "Author": "PixelDesk Studio",
+  "Type": 1,
+  "FileName": "index.html",
+  "IsAbsolutePath": false
+}

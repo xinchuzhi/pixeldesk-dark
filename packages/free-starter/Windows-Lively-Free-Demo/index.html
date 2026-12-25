@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+<title>PixelDesk Dark - Interactive Live Wallpaper</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #141312; user-select: none; }
+  #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1920" height="1080"></canvas>
+<script>
+(() => {
+  const W = 1920, H = 1080;
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  ctx.imageSmoothingEnabled = false;
+  const bg = document.createElement("canvas");
+  bg.width = W; bg.height = H;
+  const bctx = bg.getContext("2d", { alpha: false });
+  bctx.imageSmoothingEnabled = false;
+
+  const PALETTES = {
+    terracotta: {
+      bgDeep: "#141312", bgCard: "#1E1C1B", bgCard2: "#191817", bgStage: "#181716", barBg: "#262321",
+      gridDot: "#2A2724", borderDim: "#3E3935", borderHi: "#D97757", orangeHi: "#EE9476", orangeDim: "#9C523A",
+      cream: "#EEE9E0", muted: "#8E867E", gold: "#F2C478", eye: "#161514", blush: "#FA9EA6", heart: "#F46672",
+      green: "#76C686", greenHi: "#A6E2AE", brown: "#845E48", coffee: "#56382A", kbDark: "#58544E", kbBase: "#363230",
+      cup: "#EEE9E0", glowRgb: "217, 119, 87"
+    },
+    matcha: {
+      bgDeep: "#101512", bgCard: "#17201A", bgCard2: "#131B16", bgStage: "#141C17", barBg: "#1C2720",
+      gridDot: "#223027", borderDim: "#364A3D", borderHi: "#6EC284", orangeHi: "#98DFAA", orangeDim: "#438053",
+      cream: "#E9F0EA", muted: "#7E8F84", gold: "#E8D482", eye: "#101512", blush: "#F7A6B2", heart: "#F46E7D",
+      green: "#8CE8A4", greenHi: "#B6F5C6", brown: "#845E48", coffee: "#56382A", kbDark: "#48594E", kbBase: "#2C3830",
+      cup: "#EEE9E0", glowRgb: "110, 194, 132"
+    },
+    violet: {
+      bgDeep: "#121118", bgCard: "#1D1A29", bgCard2: "#181623", bgStage: "#181622", barBg: "#231F31",
+      gridDot: "#2A263A", borderDim: "#423B5C", borderHi: "#A78BFA", orangeHi: "#C4B5FD", orangeDim: "#6D54B5",
+      cream: "#EFEDF8", muted: "#8D86A3", gold: "#F472B6", eye: "#121118", blush: "#FDA4AF", heart: "#FB7185",
+      green: "#7CE3A8", greenHi: "#A8F2C6", brown: "#845E48", coffee: "#56382A", kbDark: "#544E6C", kbBase: "#322E44",
+      cup: "#EEE9E0", glowRgb: "167, 139, 250"
+    },
+    cream: {
+      bgDeep: "#F6F1E7", bgCard: "#FCF8F0", bgCard2: "#F9F4EA", bgStage: "#FFFDF8", barBg: "#EFE7DA",
+      gridDot: "#DED4C4", borderDim: "#C9BCAA", borderHi: "#D97757", orangeHi: "#C45E3E", orangeDim: "#B55A3C",
+      cream: "#2B2521", muted: "#7D726A", gold: "#E5A93C", eye: "#2B2521", blush: "#F79AA6", heart: "#EA5868",
+      green: "#4FA868", greenHi: "#7ACC90", brown: "#845E48", coffee: "#56382A", kbDark: "#766C62", kbBase: "#524A44",
+      cup: "#FFFFFF", glowRgb: "217, 119, 87"
+    }
+  };
+  const PALETTE_LIST = ["terracotta", "matcha", "violet", "cream"];
+
+  // __USER_PRESET_MARKER__
+  const CFG = {
+    username: "world",
+    tagline: "Stay calm · Ship cleanly · Take a break",
+    topLeft: "PixelDesk Workspace",
+    topRight: "Take a short break if you feel tired",
+    zone1Title: "WORK · TOOLS",
+    zone2Title: "PROJECTS · DOCS",
+    theme: "terracotta",
+    showZones: true,
+    showClock: true,
+    watermark: true
+  };
+
+  let C = PALETTES[CFG.theme] || PALETTES.terracotta;
+
+  const CLAWD = {
+    typeL: ["..OOOOOOOOOO..","..OOOOOOOOOO..","..OOEOOOOEOO..","OOOOEOOOOEOO..","OOOOOOOOOOOOOO","..OOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+    typeR: ["..OOOOOOOOOO..","..OOOOOOOOOO..","..OOEOOOOEOO..","..OOEOOOOEOOOO","OOOOOOOOOOOOOO","OOOOOOOOOOOO..","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+    happy: ["..OOOOOOOOOO..","..OOOOOOOOOO..","..OOEOOOOEOO..","..OEOEOOEOEO..","OOOPOOOOOOPOOO","OOOOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+    sleep: ["..............","..OOOOOOOOOO..","..OOOOOOOOOO..","..OEEEOOEEEO..","OOOOOOOOOOOOOO","OOOOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+    surprised: ["..OOOOOOOOOO..","..OOEOOOOEOO..","..OOEOOOOEOO..","..OOEOOOOEOO..","OOOOOOOOOOOOOO","OOOOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...",".............."]
+  };
+  const PLANT = ["....GG....","..GGGGGG..",".GGLGGLGG.","..GGGGGG..","....GG....","...GGGG...","..BBBBBB..","..BTTTTB..","...BBBB...","...BBBB..."];
+  const COFFEE = [".CCCCCCCCCC.",".CLLLLLLLLC.",".CCCCCCCCCCC",".CCCCCCCC.CC",".CCCCCCCCCCC","..CCCCCCCC..","...DDDDDD..."];
+  const KB = {
+    base: [".DDDDDDDDDDDDDDDDDD.","DDKDKDKDKDKDKDKDKDDD","DDKDKDKDYDKDKDKDKDDD","DDKKDKYYYYYYKDKDKDDD","BBBBBBBBBBBBBBBBBBBB",".BBBBBBBBBBBBBBBBBB."],
+    left: [".DDDDDDDDDDDDDDDDDD.","DDYDYDKDKDKDKDKDKDDD","DDKDYDKDYDKDKDKDKDDD","DDKKDKYYYYYYKDKDKDDD","BBBBBBBBBBBBBBBBBBBB",".BBBBBBBBBBBBBBBBBB."],
+    right: [".DDDDDDDDDDDDDDDDDD.","DDKDKDKDKDKDYDYDKDDD","DDKDKDKDYDKDKDYDKDDD","DDKKDKYYYYYYKDKDKDDD","BBBBBBBBBBBBBBBBBBBB",".BBBBBBBBBBBBBBBBBB."]
+  };
+  const SPARK9 = ["....*....","....*....",".*..*..*.","..*****..","*********","..*****..",".*..*..*.","....*....","....*...."];
+  const SPARK5 = ["..*..","..*..","*****","..*..","..*.."];
+  const HEART7 = [".##.##.","#######","#######",".#####.","..###..","...#..."];
+  const EXCL = [".##.","####","####",".##.",".##.","....",".##.",".##."];
+  const ZSM = ["####","..#.",".#..","####"];
+  const ZLG = ["#####","...#.","..#..",".#...","#####"];
+
+  function drawSprite(t, grid, ox, oy, s, pal) {
+    for (let r = 0; r < grid.length; r++) {
+      const row = grid[r];
+      for (let c = 0; c < row.length; c++) {
+        const ch = row[c];
+        if (ch !== "." && pal[ch]) {
+          t.fillStyle = pal[ch];
+          t.fillRect(Math.round(ox + c * s), Math.round(oy + r * s), s, s);
+        }
+      }
+    }
+  }
+
+  function drawFrame(t, x0, y0, x1, y1, fill, border, title, accent, barH = 40) {
+    const w = x1 - x0, h = y1 - y0;
+    t.fillStyle = border;
+    t.fillRect(x0 + 6, y0, w - 12, h);
+    t.fillRect(x0, y0 + 6, w, h - 12);
+    t.fillRect(x0 + 3, y0 + 3, w - 6, h - 6);
+    t.fillStyle = fill;
+    t.fillRect(x0 + 6, y0 + 3, w - 12, h - 6);
+    t.fillRect(x0 + 3, y0 + 6, w - 6, h - 12);
+    t.fillStyle = C.barBg;
+    t.fillRect(x0 + 6, y0 + 3, w - 12, barH - 3);
+    t.fillRect(x0 + 3, y0 + 6, w - 6, barH - 6);
+    t.fillStyle = border;
+    t.fillRect(x0 + 3, y0 + barH, w - 6, 3);
+    [accent, C.gold, C.borderDim].forEach((col, i) => {
+      t.fillStyle = col;
+      t.fillRect(x0 + 18 + i * 20, y0 + 16, 10, 10);
+    });
+    if (title) {
+      t.fillStyle = C.cream;
+      t.font = '600 18px "Microsoft YaHei UI", "Segoe UI", sans-serif';
+      t.textBaseline = "top";
+      t.fillText(title, x0 + 88, y0 + 10);
+    }
+  }
+
+  let layout = {};
+  function rebuildStaticBg() {
+    C = PALETTES[CFG.theme] || PALETTES.terracotta;
+    bctx.fillStyle = C.bgDeep;
+    bctx.fillRect(0, 0, W, H);
+    bctx.fillStyle = C.gridDot;
+    for (let y = 24; y < H - 44; y += 32) {
+      for (let x = 24; x < W; x += 32) bctx.fillRect(x, y, 2, 2);
+    }
+
+    bctx.textBaseline = "top";
+    if (CFG.topLeft) {
+      bctx.fillStyle = C.borderHi;
+      bctx.font = '700 18px "Microsoft YaHei UI", "Segoe UI", sans-serif';
+      bctx.fillText(CFG.topLeft, 70, 14);
+    }
+    if (CFG.topRight) {
+      bctx.fillStyle = C.muted;
+      bctx.font = '400 17px "Microsoft YaHei UI", "Segoe UI", sans-serif';
+      const w = bctx.measureText(CFG.topRight).width;
+      bctx.fillText(CFG.topRight, W - 48 - w, 15);
+    }
+    if (CFG.topLeft || CFG.topRight) {
+      bctx.fillStyle = C.gridDot;
+      bctx.fillRect(70, 44, W - 118, 2);
+    }
+
+    if (CFG.showZones) {
+      drawFrame(bctx, 70, 54, 870, 524, C.bgCard, C.borderDim, CFG.zone1Title, C.borderHi, 40);
+      drawFrame(bctx, 70, 548, 870, 1026, C.bgCard2, C.borderDim, CFG.zone2Title, C.gold, 40);
+      drawFrame(bctx, 900, 54, W - 48, 1026, C.bgStage, C.borderHi, "", C.borderHi, 40);
+      layout = { sx0: 900, sy0: 54, sx1: W - 48, sy1: 1026, deskY: 660, cx: 1240, plantX: 990, coffeeX: 1618 };
+    } else {
+      drawFrame(bctx, 360, 110, 1560, 960, C.bgStage, C.borderHi, "", C.borderHi, 42);
+      layout = { sx0: 360, sy0: 110, sx1: 1560, sy1: 960, deskY: 640, cx: 820, plantX: 480, coffeeX: 1320 };
+    }
+    layout.stageCx = (layout.sx0 + layout.sx1) / 2;
+    layout.clawdBaseY = layout.deskY - 222;
+
+    const dY = layout.deskY;
+    bctx.fillStyle = C.borderHi;
+    bctx.fillRect(layout.sx0 + 48, dY, layout.sx1 - layout.sx0 - 96, 9);
+    bctx.fillStyle = C.orangeDim;
+    bctx.fillRect(layout.sx0 + 48, dY + 9, layout.sx1 - layout.sx0 - 96, 9);
+
+    drawSprite(bctx, PLANT, layout.plantX, dY - 90, 9, { G: C.green, L: C.greenHi, B: C.brown, T: C.borderHi });
+    drawSprite(bctx, COFFEE, layout.coffeeX, dY - 63, 9, { C: C.cup, L: C.coffee, D: C.borderDim });
+
+    if (CFG.tagline) {
+      bctx.font = '400 22px "Microsoft YaHei UI", "Segoe UI", sans-serif';
+      bctx.fillStyle = C.muted;
+      const sw = bctx.measureText(CFG.tagline).width;
+      bctx.fillText(CFG.tagline, Math.round(layout.stageCx - sw / 2), dY + 154);
+    }
+    if (CFG.watermark) {
+      bctx.font = '400 14px Consolas, monospace';
+      bctx.fillStyle = C.borderDim;
+      const wm = "pixeldesk-dark · free demo";
+      bctx.fillText(wm, layout.sx1 - 24 - bctx.measureText(wm).width, layout.sy1 - 30);
+    }
+    ctx.drawImage(bg, 0, 0);
+  }
+
+  let petTimer = 0;
+  const hearts = [];
+  window.addEventListener("mousemove", (e) => {
+    const lx = (e.clientX / window.innerWidth) * W;
+    const ly = (e.clientY / window.innerHeight) * H;
+    if (lx > layout.cx - 60 && lx < layout.cx + 340 && ly > layout.clawdBaseY - 40 && ly < layout.deskY + 30) {
+      if (petTimer <= 0.1) {
+        hearts.push({ x: layout.cx + 260 + (Math.random() - 0.5) * 40, y: layout.clawdBaseY - 10, vy: -42, life: 1.4, scale: 8 });
+      }
+      petTimer = 2.6;
+    }
+  });
+  window.addEventListener("mousedown", (e) => {
+    const lx = (e.clientX / window.innerWidth) * W;
+    const ly = (e.clientY / window.innerHeight) * H;
+    if (lx > layout.sx0 && lx < layout.sx1 && ly > layout.sy0 + 40 && ly < layout.sy1) {
+      petTimer = 3.0;
+      hearts.push({ x: lx - 24, y: ly - 24, vy: -48, life: 1.5, scale: 9 });
+    }
+  });
+
+  // Lively Wallpaper Native Property Listener
+  window.livelyPropertyListener = function(name, val) {
+    if (name === "username") CFG.username = String(val || "world");
+    else if (name === "tagline") CFG.tagline = String(val || "");
+    else if (name === "topLeft") CFG.topLeft = String(val || "");
+    else if (name === "topRight") CFG.topRight = String(val || "");
+    else if (name === "zone1Title") CFG.zone1Title = String(val || "");
+    else if (name === "zone2Title") CFG.zone2Title = String(val || "");
+    else if (name === "theme") CFG.theme = typeof val === "number" ? (PALETTE_LIST[val] || "terracotta") : String(val);
+    else if (name === "showZones") CFG.showZones = !!val;
+    else if (name === "showClock") CFG.showClock = !!val;
+    rebuildStaticBg();
+  };
+
+  rebuildStaticBg();
+
+  let lastTs = performance.now(), acc = 0;
+  function fmtClock() {
+    const d = new Date();
+    return [d.getHours(), d.getMinutes(), d.getSeconds()].map(v => String(v).padStart(2, "0")).join(":");
+  }
+
+  function drawFrame(nowMs, dt) {
+    const tSec = nowMs / 1000, cycle = tSec % 12.0;
+    if (petTimer > 0) petTimer = Math.max(0, petTimer - dt);
+
+    const { sx0, sy0, sx1, deskY, cx, clawdBaseY, stageCx, coffeeX } = layout;
+    // Redraw stage header right + stage body
+    ctx.drawImage(bg, sx1 - 340, sy0 + 4, 332, 34, sx1 - 340, sy0 + 4, 332, 34);
+    ctx.drawImage(bg, sx0 + 6, sy0 + 46, sx1 - sx0 - 12, deskY + 145 - (sy0 + 46), sx0 + 6, sy0 + 46, sx1 - sx0 - 12, deskY + 145 - (sy0 + 46));
+
+    let mode = "type", localT = 0;
+    if (petTimer > 0) { mode = "happy"; localT = 3.0 - petTimer; }
+    else if (cycle < 4.5) { mode = "type"; localT = cycle; }
+    else if (cycle < 7.5) { mode = "happy"; localT = cycle - 4.5; }
+    else if (cycle < 11.1) { mode = "sleep"; localT = cycle - 7.5; }
+    else { mode = "wake"; localT = cycle - 11.1; }
+
+    const isSleep = mode === "sleep";
+    const dotOn = Math.floor(tSec * 2) % 2 === 0;
+    const statusX = CFG.showClock ? sx1 - 248 : sx1 - 126;
+    ctx.fillStyle = isSleep ? (dotOn ? C.gold : C.borderDim) : (dotOn ? C.green : C.borderDim);
+    ctx.fillRect(statusX, sy0 + 16, 10, 10);
+    ctx.font = '700 15px Consolas, "Courier New", monospace';
+    ctx.textBaseline = "top";
+    ctx.fillStyle = isSleep ? C.gold : C.cream;
+    ctx.fillText(isSleep ? "SLEEP " : "ONLINE", statusX + 18, sy0 + 13);
+    if (CFG.showClock) {
+      ctx.fillStyle = C.muted;
+      ctx.fillText("· " + fmtClock(), statusX + 88, sy0 + 13);
+    }
+
+    const glowA = mode === "happy" ? 0.14 : (isSleep ? 0.05 : 0.09);
+    const g = ctx.createRadialGradient(cx + 140, clawdBaseY + 110, 10, cx + 140, clawdBaseY + 110, 220);
+    g.addColorStop(0, `rgba(${C.glowRgb}, ${glowA})`);
+    g.addColorStop(1, `rgba(${C.glowRgb}, 0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(cx - 80, clawdBaseY - 90, 440, 380);
+
+    drawSprite(ctx, SPARK9, sx0 + 76, sy0 + 142, 6, { "*": Math.floor(tSec * 2.2) % 2 === 0 ? C.gold : C.borderDim });
+    drawSprite(ctx, SPARK5, sx1 - 142, sy0 + 166, 6, { "*": Math.floor(tSec * 1.7 + 1) % 2 === 0 ? C.orangeHi : C.borderDim });
+    drawSprite(ctx, SPARK5, sx1 - 212, sy0 + 306, 4, { "*": Math.floor(tSec * 2.6 + 2) % 2 === 0 ? C.gold : C.borderDim });
+
+    const sp = Math.floor(tSec * 3.5) % 4, sdy = -sp * 7, sdx = sp % 2 === 1 ? 5 : 0;
+    ctx.globalAlpha = 0.85 - sp * 0.18;
+    ctx.fillStyle = C.muted;
+    ctx.fillRect(coffeeX + 27 + sdx, deskY - 90 + sdy, 9, 9);
+    ctx.fillRect(coffeeX + 36 - sdx, deskY - 101 + sdy, 9, 9);
+    ctx.fillRect(coffeeX + 72 + sdx, deskY - 90 + sdy, 9, 9);
+    ctx.globalAlpha = 1;
+
+    let kbSprite = KB.base;
+    if (mode === "type") {
+      const hi = Math.floor(localT * 7.5), left = hi % 2 === 0;
+      drawSprite(ctx, left ? CLAWD.typeL : CLAWD.typeR, cx, clawdBaseY + (hi % 2 === 1 ? 4 : 0), 20, { O: C.borderHi, E: C.eye });
+      kbSprite = left ? KB.left : KB.right;
+      ctx.fillStyle = left ? C.gold : C.orangeHi;
+      ctx.fillRect(left ? cx + 10 : cx + 258, deskY - 78, 8, 8);
+    } else if (mode === "happy") {
+      const b = localT < 0.5 ? -Math.round(Math.sin((localT / 0.5) * Math.PI) * 24) : 0;
+      drawSprite(ctx, CLAWD.happy, cx, clawdBaseY + b, 20, { O: C.borderHi, E: C.eye, P: C.blush });
+      drawSprite(ctx, HEART7, cx + 276, clawdBaseY - 46 + Math.round(Math.sin(tSec * 3.2) * 8), 9, { "#": C.heart });
+    } else if (mode === "sleep") {
+      drawSprite(ctx, CLAWD.sleep, cx, clawdBaseY + 10 + (Math.floor(localT * 1.4) % 2 === 1 ? 4 : 0), 20, { O: C.borderHi, E: C.eye });
+      const zc = (localT * 0.65) % 1, zdy = -Math.round(zc * 34);
+      ctx.globalAlpha = Math.sin(zc * Math.PI);
+      drawSprite(ctx, ZSM, cx + 266, clawdBaseY + 18 + zdy, 7, { "#": C.muted });
+      drawSprite(ctx, ZLG, cx + 308, clawdBaseY - 42 + zdy, 8, { "#": C.gold });
+      ctx.globalAlpha = 1;
+    } else {
+      const p = Math.min(1, localT / 0.65), jy = -Math.round(Math.sin(p * Math.PI) * 44);
+      drawSprite(ctx, CLAWD.surprised, cx, clawdBaseY + jy, 20, { O: C.borderHi, E: C.eye });
+      if (localT < 0.7) drawSprite(ctx, EXCL, cx + 122, clawdBaseY - 108 + Math.round(jy * 0.4), 9, { "#": Math.floor(localT * 12) % 2 === 0 ? C.gold : C.orangeHi });
+    }
+
+    for (let i = hearts.length - 1; i >= 0; i--) {
+      const h = hearts[i]; h.y += h.vy * dt; h.life -= dt;
+      if (h.life <= 0) { hearts.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.min(1, h.life / 0.5);
+      drawSprite(ctx, HEART7, h.x, h.y, h.scale, { "#": C.heart });
+      ctx.globalAlpha = 1;
+    }
+
+    drawSprite(ctx, kbSprite, cx + 26, deskY - 66, 11, { D: C.kbDark, K: C.cup, Y: C.gold, B: C.kbBase });
+
+    const heroBase = `> hello, ${CFG.username}`;
+    ctx.font = '700 38px Consolas, "Microsoft YaHei UI", monospace';
+    ctx.textBaseline = "top";
+    const fullW = ctx.measureText(heroBase + "_").width;
+    const hx = Math.round(stageCx - fullW / 2);
+    ctx.fillStyle = C.orangeHi;
+    ctx.fillText(heroBase, hx, deskY + 82);
+    if (Math.floor(tSec * 2) % 2 === 0) {
+      ctx.fillStyle = C.gold;
+      ctx.fillText("_", hx + ctx.measureText(heroBase).width, deskY + 82);
+    }
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.1, (now - lastTs) / 1000);
+    lastTs = now; acc += dt;
+    if (acc >= 1 / 30) { drawFrame(now, acc); acc = 0; }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

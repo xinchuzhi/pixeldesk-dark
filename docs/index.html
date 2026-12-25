@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PixelDesk Dark · Retro Pixel Crab Workspace & Live Customizer</title>
+<style>
+  :root {
+    --bg: #141312;
+    --card: #1B1918;
+    --card2: #221F1D;
+    --border: #38332F;
+    --accent: #D97757;
+    --accentHi: #EE9476;
+    --gold: #F2C478;
+    --text: #EEE9E0;
+    --muted: #9A9188;
+    --green: #76C686;
+    --heart: #F46672;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    line-height: 1.55;
+    background-image: radial-gradient(#2A2724 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  a { color: var(--accentHi); text-decoration: none; }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top Nav */
+  nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(20,19,18,0.92); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px; gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: Consolas, monospace; font-weight: 700; font-size: 17px; color: var(--text);
+  }
+  .brand-dot { width: 12px; height: 12px; background: var(--accent); display: inline-block; box-shadow: 0 0 10px rgba(217,119,87,0.6); }
+  .nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: 13.5px;
+    cursor: pointer; border: 1px solid var(--border); background: var(--card2); color: var(--text);
+    transition: all 0.16s ease;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn-primary {
+    background: var(--accent); border-color: var(--accentHi); color: #141312;
+  }
+  .btn-primary:hover { background: var(--accentHi); }
+  .btn-pro {
+    background: linear-gradient(135deg, #D97757, #E59866);
+    border-color: #F2C478; color: #141312; font-weight: 700;
+  }
+  .btn-pro:hover { filter: brightness(1.08); }
+  .badge-pro {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: rgba(118,198,134,0.16); color: var(--green); border: 1px solid rgba(118,198,134,0.45);
+  }
+
+  /* Hero */
+  .hero { padding: 38px 0 22px; text-align: center; }
+  .pill {
+    display: inline-block; padding: 5px 14px; border-radius: 99px;
+    background: rgba(217,119,87,0.12); border: 1px solid rgba(217,119,87,0.4);
+    color: var(--accentHi); font-size: 12.5px; font-family: Consolas, monospace; margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+  h1 span { color: var(--accentHi); }
+  .subtitle { color: var(--muted); max-width: 720px; margin: 0 auto 22px; font-size: 15.5px; }
+
+  /* Studio Grid */
+  .studio {
+    display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  }
+  @media (max-width: 960px) { .studio { grid-template-columns: 1fr; } }
+  .preview-col { display: flex; flex-direction: column; gap: 12px; }
+  .device-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab {
+    padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 600;
+    background: var(--card2); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+  }
+  .tab.active { background: rgba(217,119,87,0.18); border-color: var(--accent); color: var(--accentHi); }
+  .canvas-frame {
+    position: relative; background: #0E0D0C; border: 1px solid var(--border); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; min-height: 410px; overflow: hidden; padding: 12px;
+  }
+  #liveCanvas {
+    max-width: 100%; max-height: 440px; border-radius: 8px; image-rendering: pixelated; cursor: pointer;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+  }
+  .hint-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--muted); font-family: Consolas, monospace;
+  }
+
+  /* Controls */
+  .controls-col { display: flex; flex-direction: column; gap: 13px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+  .field input[type="text"] {
+    width: 100%; padding: 9px 12px; border-radius: 8px;
+    background: #121110; border: 1px solid var(--border); color: var(--text);
+    font-size: 13.5px; font-family: Consolas, "Microsoft YaHei UI", monospace;
+  }
+  .field input[type="text"]:focus { outline: none; border-color: var(--accent); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .palette-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pal-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: #131211; color: var(--text); font-size: 12.5px; cursor: pointer;
+  }
+  .pal-btn.active { border-color: var(--accentHi); background: rgba(217,119,87,0.14); }
+  .swatches { display: inline-flex; gap: 4px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.15); }
+  .toggles { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text); }
+  .toggles label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  /* Export Bar */
+  .export-bar {
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .export-group { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* Sections */
+  section { padding: 48px 0 12px; }
+  .sec-title { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+  .sec-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; }
+
+  /* 15 Cursor Grid */
+  .cursor-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px;
+  }
+  .c-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 12px; text-align: center; transition: all 0.16s ease;
+  }
+  .c-card:hover { border-color: var(--accent); background: #221E1C; transform: translateY(-2px); }
+  .c-card canvas { image-rendering: pixelated; margin-bottom: 8px; }
+  .c-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .c-tag { font-size: 11px; color: var(--muted); font-family: Consolas, monospace; margin-top: 2px; }
+  .c-badge-free { color: var(--green); font-size: 10.5px; font-weight: 700; margin-top: 4px; }
+  .c-badge-pro { color: var(--gold); font-size: 10.5px; font-weight: 700; margin-top: 4px; }
+
+  /* Pricing Comparison */
+  .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+  @media (max-width: 780px) { .pricing { grid-template-columns: 1fr; } }
+  .plan {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .plan.pro { border-color: var(--accent); box-shadow: 0 0 36px rgba(217,119,87,0.15); }
+  .price { font-size: 32px; font-weight: 800; font-family: Consolas, monospace; color: var(--accentHi); margin: 8px 0; }
+  .feat-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--text); }
+  .feat-list li { display: flex; gap: 8px; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 520px; background: var(--card); border: 1px solid var(--accent);
+    border-radius: 16px; padding: 26px; box-shadow: 0 24px 70px rgba(0,0,0,0.7);
+  }
+  .modal h3 { font-size: 20px; margin-bottom: 8px; }
+  .modal p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+  .pay-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .key-box {
+    padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .key-row { display: flex; gap: 8px; }
+  .key-row input {
+    flex: 1; padding: 9px 12px; border-radius: 8px; background: #121110;
+    border: 1px solid var(--border); color: var(--text); font-family: Consolas, monospace;
+  }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: #23201E; border: 1px solid var(--green); color: var(--text);
+    padding: 12px 18px; border-radius: 10px; font-size: 13.5px; display: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+  footer {
+    margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--border);
+    text-align: center; color: var(--muted); font-size: 12.5px;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>PixelDesk Dark</span>
+      <span id="proStatusBadge" class="badge-pro" style="display:none;">PRO UNLOCKED</span>
+    </div>
+    <div class="nav-links">
+      <button class="btn" id="langBtn">中文 / EN</button>
+      <a class="btn" href="#cursors" data-i18n="navCursors">15 Cursors</a>
+      <a class="btn" href="#pricing" data-i18n="navPricing">Free vs Pro</a>
+      <button class="btn btn-pro" id="navProBtn" data-i18n="navGetPro">Unlock Pro · $5.99 / ¥19.9</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="pill" data-i18n="heroPill">RETRO PIXEL CRAB · 8-PLATFORM DARK WORKSPACE SUITE</div>
+    <h1 data-i18n="heroTitle">Type Your Name. Watch the <span>Pixel Crab</span> Code It Live.</h1>
+    <p class="subtitle" data-i18n="heroSub">Customize your greeting, tagline, icon boxes &amp; 4 developer palettes in real time. Export for Windows Lively Wallpaper, 15 Animated Cursors, Antigravity, Edge/Chrome, iPhone Live Lock Screen, iPad &amp; Apple Watch.</p>
+  </div>
+
+  <!-- Live Customizer Studio -->
+  <div class="studio">
+    <div class="preview-col">
+      <div class="device-tabs" id="deviceTabs">
+        <button class="tab active" data-dev="desktop">Desktop 1920×1080</button>
+        <button class="tab" data-dev="iphone">iPhone 1206×2622</button>
+        <button class="tab" data-dev="ipad">iPad 2360×2360</button>
+        <button class="tab" data-dev="watch">Apple Watch 832×992</button>
+      </div>
+      <div class="canvas-frame">
+        <canvas id="liveCanvas" width="960" height="540"></canvas>
+      </div>
+      <div class="hint-bar">
+        <span data-i18n="hintPet">💡 Move mouse or click the crab on the canvas to pet it!</span>
+        <span id="resLabel">1920 × 1080</span>
+      </div>
+    </div>
+
+    <div class="controls-col">
+      <div class="field">
+        <label data-i18n="lblName">Your Name ( &gt; hello, ___ )</label>
+        <input type="text" id="inName" value="world" maxlength="24" />
+      </div>
+      <div class="field">
+        <label data-i18n="lblTagline">Tagline / Motto</label>
+        <input type="text" id="inTagline" value="Stay calm · Ship cleanly · Take a break" maxlength="48" />
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label data-i18n="lblTopL">Top Bar Left</label>
+          <input type="text" id="inTopL" value="PixelDesk Workspace" maxlength="30" />
+        </div>
+        <div class="field">
+          <label data-i18n="lblTopR">Top Bar Right</label>
+          <input type="text" id="inTopR" value="Take a short break if you feel tired" maxlength="40" />
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label data-i18n="lblZone1">Top Box Title</label>
+          <input type="text" id="inZone1" value="WORK · TOOLS" maxlength="24" />
+        </div>
+        <div class="field">
+          <label data-i18n="lblZone2">Bottom Box Title</label>
+          <input type="text" id="inZone2" value="PROJECTS · DOCS" maxlength="24" />
+        </div>
+      </div>
+      <div class="field">
+        <label data-i18n="lblTheme">Color Palette (All 4 Live Preview)</label>
+        <div class="palette-grid" id="paletteGrid">
+          <button class="pal-btn active" data-theme="terracotta">
+            <span>Terracotta</span>
+            <span class="swatches"><span class="sw" style="background:#141312"></span><span class="sw" style="background:#D97757"></span></span>
+          </button>
+          <button class="pal-btn" data-theme="matcha">
+            <span>Matcha <small class="pro-lock">🔒</small></span>
+            <span class="swatches"><span class="sw" style="background:#101512"></span><span class="sw" style="background:#6EC284"></span></span>
+          </button>
+          <button class="pal-btn" data-theme="violet">
+            <span>Violet <small class="pro-lock">🔒</small></span>
+            <span class="swatches"><span class="sw" style="background:#121118"></span><span class="sw" style="background:#A78BFA"></span></span>
+          </button>
+          <button class="pal-btn" data-theme="cream">
+            <span>Cream <small class="pro-lock">🔒</small></span>
+            <span class="swatches"><span class="sw" style="background:#F6F1E7"></span><span class="sw" style="background:#D97757"></span></span>
+          </button>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="chkZones" checked /> <span data-i18n="lblZones">Show Icon Boxes</span></label>
+        <label><input type="checkbox" id="chkClock" checked /> <span data-i18n="lblClock">Live Clock</span></label>
+      </div>
+    </div>
+
+    <div class="export-bar" style="grid-column: 1 / -1;">
+      <div class="export-group">
+        <button class="btn" id="btnFreePng" data-i18n="btnFreePng">⬇ Free Desktop PNG (Sample)</button>
+        <button class="btn btn-primary" id="btnProPng" data-i18n="btnProPng">🔒 Export Clean PNG (Current Device)</button>
+        <button class="btn btn-primary" id="btnProLively" data-i18n="btnProLively">🔒 Export Custom Lively Live HTML</button>
+        <button class="btn btn-primary" id="btnProAgy" data-i18n="btnProAgy">🔒 Export Antigravity Typewriter SVGs</button>
+      </div>
+      <button class="btn btn-pro" id="btnOpenKey" data-i18n="btnUnlock">🔑 Unlock Pro / Enter Key</button>
+    </div>
+  </div>
+
+  <!-- 15 Animated Cursors Showcase -->
+  <section id="cursors">
+    <h2 class="sec-title" data-i18n="curTitle">15 Animated Windows Pixel Crab Cursors</h2>
+    <p class="sec-sub" data-i18n="curSub">Hover any card to preview the cursor state. Includes 1-click Windows installer &amp; 1-click restore to default cursors.</p>
+    <div class="cursor-grid" id="cursorGrid"></div>
+    <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a class="btn" id="freeCursorLink" href="https://github.com/xinchuzhi/pixeldesk-dark/releases/latest" target="_blank" data-i18n="btnFreeCur">⬇ Download Free 3-State Cursors (GitHub Release)</a>
+      <button class="btn btn-pro" id="btnProCur" data-i18n="btnProCur">🔒 Get All 15 Animated Cursors in Pro ($5.99 / ¥19.9)</button>
+    </div>
+  </section>
+
+  <!-- Free vs Pro Pricing -->
+  <section id="pricing">
+    <h2 class="sec-title" data-i18n="priceTitle">Simple One-Time Pricing · Free Starter vs Pro Full Suite</h2>
+    <p class="sec-sub" data-i18n="priceSub">Try everything live right here first. Upgrade once for lifetime access, watermark-free exports, and all 8 platforms.</p>
+    <div class="pricing">
+      <div class="plan">
+        <div>
+          <h3 data-i18n="freePlanTitle">Free Starter Pack</h3>
+          <div class="price">$0</div>
+          <ul class="feat-list">
+            <li>✅ <span data-i18n="f1">Live web customizer preview (all 4 palettes)</span></li>
+            <li>✅ <span data-i18n="f2">Free Terracotta desktop PNG download (with subtle badge)</span></li>
+            <li>✅ <span data-i18n="f3">Windows Lively free demo (default greeting)</span></li>
+            <li>✅ <span data-i18n="f4">3-State animated pixel crab cursors (Normal / Busy / Link)</span></li>
+          </ul>
+        </div>
+        <a class="btn" href="https://github.com/xinchuzhi/pixeldesk-dark/releases/latest" target="_blank" data-i18n="btnGetFree">Download Free Starter on GitHub</a>
+      </div>
+
+      <div class="plan pro">
+        <div>
+          <h3 data-i18n="proPlanTitle">PixelDesk Dark Pro · Full 8-Platform Suite</h3>
+          <div class="price">$5.99 <span style="font-size:16px;color:var(--muted);">/ ¥19.9 RMB</span></div>
+          <ul class="feat-list">
+            <li>🔥 <span data-i18n="p1">Unlimited watermark-free exports (Desktop / iPhone / iPad / Watch)</span></li>
+            <li>🔥 <span data-i18n="p2">All 4 developer palettes (Terracotta / Matcha / Violet / Cream)</span></li>
+            <li>🔥 <span data-i18n="p3">Full 15-State Animated Windows Cursors + 1-click install &amp; restore</span></li>
+            <li>🔥 <span data-i18n="p4">Customizable Lively Pro Wallpaper + Antigravity Typewriter Theme</span></li>
+            <li>🔥 <span data-i18n="p5">Edge &amp; Chrome 4-Palette Theme + 31 Pixel Icons + iOS Live MP4 CLI</span></li>
+            <li>🔥 <span data-i18n="p6">Offline Unlimited Customizer HTML (no internet or key needed)</span></li>
+          </ul>
+        </div>
+        <button class="btn btn-pro" id="btnBuyProCard" data-i18n="btnBuyPro">Unlock Pro Now · Instant Auto-Delivery</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>PixelDesk Dark · Unofficial fan-made retro pixel crab workspace suite. Not affiliated with any third-party AI brand.</p>
+    <p style="margin-top:6px;">
+      <a href="https://github.com/xinchuzhi/pixeldesk-dark" target="_blank">GitHub Repository</a> ·
+      <a href="https://github.com/xinchuzhi/pixeldesk-dark/releases" target="_blank">Releases</a>
+    </p>
+  </footer>
+</main>
+
+<!-- Pro Purchase & Key Unlock Modal -->
+<div class="modal-bg" id="proModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <h3 data-i18n="mTitle">Unlock PixelDesk Dark Pro</h3>
+      <button class="btn" id="btnCloseModal" style="padding:4px 10px;">✕</button>
+    </div>
+    <p data-i18n="mDesc">One-time payment. Instant automatic download of the complete 8-platform Pro ZIP + unlimited offline customizer + 15 animated cursors.</p>
+    <div class="pay-btns">
+      <a class="btn btn-pro" id="linkGumroad" href="#" target="_blank">🌍 Buy on Gumroad ($5.99)</a>
+      <a class="btn btn-pro" id="linkCnPay" href="#" target="_blank">🇨🇳 爱发电 / 国内购买 (¥19.9)</a>
+    </div>
+    <div style="margin-bottom:14px;">
+      <a class="btn" id="linkKofi" href="#" target="_blank" style="width:100%;">☕ Support / Tip on Ko-fi</a>
+    </div>
+    <div class="key-box">
+      <label style="font-size:12.5px;color:var(--muted);" data-i18n="mKeyLbl">Already purchased a Pro License Key? Enter it below to unlock this page:</label>
+      <div class="key-row">
+        <input type="text" id="inProKey" placeholder="PD-PRO-XXXX-XXXX" />
+        <button class="btn btn-primary" id="btnVerifyKey" data-i18n="mKeyBtn">Unlock</button>
+      </div>
+      <div id="keyMsg" style="font-size:12px;color:var(--accentHi);min-height:16px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ======================== STORE CONFIG (10秒热更新收款链接) ========================
+const STORE_CONFIG = {
+  gumroadUrl: "https://gumroad.com/l/pixeldesk-dark-pro",
+  kofiUrl: "https://ko-fi.com/pixeldesk",
+  cnPayUrl: "https://afdian.com/a/pixeldesk-dark",
+  offlineProMode: false,
+  validKeyHashes: ["c6a5b89f576474fbf4806c16905a5201633dba7c6fba68021bfbb49392a34bfb", "3c2bbcacc05080e8ca82ab6690b1e2a078a08a505b72eb68b4bae6bb4308c8fb", "89ff40cf1abdd0cf394840f29af8b0b6b756642d036705849f05a50f371fff38", "f40301126b5c2c4dadab39e277c6881cdff2bdd91f053e7fd00b239de1a59d5f", "2a1ae61cb217333e6ababcdda3b48d972698304fa39b2301357082f0ecc48780", "1809bb89dc52a58b2c5d52c2aef403cf710f5e0cd17c6ffe5d1991b2f89d90a3", "6f1f643f04e219e4802cc72e9e723c2a46d22df8f2de8d34be086498312d0efb", "810d0660bef72152bcaeed5fd3429a5f94cbb2762c052ec3df8d9022ace1e1d0", "1d227eb9589a3d441bcf6cf104d913abea34062617d0634143bae42936a1b041", "34b09499b2f2f8e1e7c96893019cb4c9d4e5bee8071bdf832b2c738cc0f67a81", "404fc0b8f78b7c2c7f200677c6daca6171e48a9f26478babca8b9ecc4cb071c9", "6a078c0fc599487f9fb136fae788a217d2160f5e766d825196262a05f5b84ec0", "bb3d1a8a44e2608c519a7c76315d24799d7a450be16108f271ad6fda88ee76e5", "b0ef1d657df1dfdbf3c1fd0439fd1fa82f1acb7922b3f5c1dc5c6c55fc913c7e", "b33c115869a42ded8210f04a70f991cb81bc9d6242fd59e633635f6ea329dd8e", "350f74a1210379d6ed778346c2006a7b2bec399df1b5afe3ff56fd08257ae55e", "d49bc5d29230bbb01f5e0202e8911fcf6e1393ddbcd4853d4d1ca1c4cff0a129", "720e80206b7094bff63687de47661b1aae008089e1725a63d7eb9858ab8685ed", "d4c5f20e37f014d30ba1f1e6239e45d750886db0e6ec92c3f1cb1bc7062f66f4", "c4bae394791ba4fb0a1be71046ca7bf4ef6ab22c819653af82295a9d86346aae"]
+};
+
+const LIVELY_TEMPLATE_B64 = "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9IlVURi04IiAvPgo8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9MTkyMCwgaGVpZ2h0PTEwODAsIGluaXRpYWwtc2NhbGU9MS4wIiAvPgo8dGl0bGU+UGl4ZWxEZXNrIERhcmsgLSBJbnRlcmFjdGl2ZSBMaXZlIFdhbGxwYXBlcjwvdGl0bGU+CjxzdHlsZT4KICAqIHsgbWFyZ2luOiAwOyBwYWRkaW5nOiAwOyBib3gtc2l6aW5nOiBib3JkZXItYm94OyB9CiAgaHRtbCwgYm9keSB7IHdpZHRoOiAxMDAlOyBoZWlnaHQ6IDEwMCU7IG92ZXJmbG93OiBoaWRkZW47IGJhY2tncm91bmQ6ICMxNDEzMTI7IHVzZXItc2VsZWN0OiBub25lOyB9CiAgI3N0YWdlIHsgcG9zaXRpb246IGZpeGVkOyBpbnNldDogMDsgd2lkdGg6IDEwMHZ3OyBoZWlnaHQ6IDEwMHZoOyBkaXNwbGF5OiBibG9jazsgaW1hZ2UtcmVuZGVyaW5nOiBwaXhlbGF0ZWQ7IH0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KPGNhbnZhcyBpZD0ic3RhZ2UiIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiPjwvY2FudmFzPgo8c2NyaXB0PgooKCkgPT4gewogIGNvbnN0IFcgPSAxOTIwLCBIID0gMTA4MDsKICBjb25zdCBjYW52YXMgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgic3RhZ2UiKTsKICBjb25zdCBjdHggPSBjYW52YXMuZ2V0Q29udGV4dCgiMmQiLCB7IGFscGhhOiBmYWxzZSB9KTsKICBjdHguaW1hZ2VTbW9vdGhpbmdFbmFibGVkID0gZmFsc2U7CiAgY29uc3QgYmcgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJjYW52YXMiKTsKICBiZy53aWR0aCA9IFc7IGJnLmhlaWdodCA9IEg7CiAgY29uc3QgYmN0eCA9IGJnLmdldENvbnRleHQoIjJkIiwgeyBhbHBoYTogZmFsc2UgfSk7CiAgYmN0eC5pbWFnZVNtb290aGluZ0VuYWJsZWQgPSBmYWxzZTsKCiAgY29uc3QgUEFMRVRURVMgPSB7CiAgICB0ZXJyYWNvdHRhOiB7CiAgICAgIGJnRGVlcDogIiMxNDEzMTIiLCBiZ0NhcmQ6ICIjMUUxQzFCIiwgYmdDYXJkMjogIiMxOTE4MTciLCBiZ1N0YWdlOiAiIzE4MTcxNiIsIGJhckJnOiAiIzI2MjMyMSIsCiAgICAgIGdyaWREb3Q6ICIjMkEyNzI0IiwgYm9yZGVyRGltOiAiIzNFMzkzNSIsIGJvcmRlckhpOiAiI0Q5Nzc1NyIsIG9yYW5nZUhpOiAiI0VFOTQ3NiIsIG9yYW5nZURpbTogIiM5QzUyM0EiLAogICAgICBjcmVhbTogIiNFRUU5RTAiLCBtdXRlZDogIiM4RTg2N0UiLCBnb2xkOiAiI0YyQzQ3OCIsIGV5ZTogIiMxNjE1MTQiLCBibHVzaDogIiNGQTlFQTYiLCBoZWFydDogIiNGNDY2NzIiLAogICAgICBncmVlbjogIiM3NkM2ODYiLCBncmVlbkhpOiAiI0E2RTJBRSIsIGJyb3duOiAiIzg0NUU0OCIsIGNvZmZlZTogIiM1NjM4MkEiLCBrYkRhcms6ICIjNTg1NDRFIiwga2JCYXNlOiAiIzM2MzIzMCIsCiAgICAgIGN1cDogIiNFRUU5RTAiLCBnbG93UmdiOiAiMjE3LCAxMTksIDg3IgogICAgfSwKICAgIG1hdGNoYTogewogICAgICBiZ0RlZXA6ICIjMTAxNTEyIiwgYmdDYXJkOiAiIzE3MjAxQSIsIGJnQ2FyZDI6ICIjMTMxQjE2IiwgYmdTdGFnZTogIiMxNDFDMTciLCBiYXJCZzogIiMxQzI3MjAiLAogICAgICBncmlkRG90OiAiIzIyMzAyNyIsIGJvcmRlckRpbTogIiMzNjRBM0QiLCBib3JkZXJIaTogIiM2RUMyODQiLCBvcmFuZ2VIaTogIiM5OERGQUEiLCBvcmFuZ2VEaW06ICIjNDM4MDUzIiwKICAgICAgY3JlYW06ICIjRTlGMEVBIiwgbXV0ZWQ6ICIjN0U4Rjg0IiwgZ29sZDogIiNFOEQ0ODIiLCBleWU6ICIjMTAxNTEyIiwgYmx1c2g6ICIjRjdBNkIyIiwgaGVhcnQ6ICIjRjQ2RTdEIiwKICAgICAgZ3JlZW46ICIjOENFOEE0IiwgZ3JlZW5IaTogIiNCNkY1QzYiLCBicm93bjogIiM4NDVFNDgiLCBjb2ZmZWU6ICIjNTYzODJBIiwga2JEYXJrOiAiIzQ4NTk0RSIsIGtiQmFzZTogIiMyQzM4MzAiLAogICAgICBjdXA6ICIjRUVFOUUwIiwgZ2xvd1JnYjogIjExMCwgMTk0LCAxMzIiCiAgICB9LAogICAgdmlvbGV0OiB7CiAgICAgIGJnRGVlcDogIiMxMjExMTgiLCBiZ0NhcmQ6ICIjMUQxQTI5IiwgYmdDYXJkMjogIiMxODE2MjMiLCBiZ1N0YWdlOiAiIzE4MTYyMiIsIGJhckJnOiAiIzIzMUYzMSIsCiAgICAgIGdyaWREb3Q6ICIjMkEyNjNBIiwgYm9yZGVyRGltOiAiIzQyM0I1QyIsIGJvcmRlckhpOiAiI0E3OEJGQSIsIG9yYW5nZUhpOiAiI0M0QjVGRCIsIG9yYW5nZURpbTogIiM2RDU0QjUiLAogICAgICBjcmVhbTogIiNFRkVERjgiLCBtdXRlZDogIiM4RDg2QTMiLCBnb2xkOiAiI0Y0NzJCNiIsIGV5ZTogIiMxMjExMTgiLCBibHVzaDogIiNGREE0QUYiLCBoZWFydDogIiNGQjcxODUiLAogICAgICBncmVlbjogIiM3Q0UzQTgiLCBncmVlbkhpOiAiI0E4RjJDNiIsIGJyb3duOiAiIzg0NUU0OCIsIGNvZmZlZTogIiM1NjM4MkEiLCBrYkRhcms6ICIjNTQ0RTZDIiwga2JCYXNlOiAiIzMyMkU0NCIsCiAgICAgIGN1cDogIiNFRUU5RTAiLCBnbG93UmdiOiAiMTY3LCAxMzksIDI1MCIKICAgIH0sCiAgICBjcmVhbTogewogICAgICBiZ0RlZXA6ICIjRjZGMUU3IiwgYmdDYXJkOiAiI0ZDRjhGMCIsIGJnQ2FyZDI6ICIjRjlGNEVBIiwgYmdTdGFnZTogIiNGRkZERjgiLCBiYXJCZzogIiNFRkU3REEiLAogICAgICBncmlkRG90OiAiI0RFRDRDNCIsIGJvcmRlckRpbTogIiNDOUJDQUEiLCBib3JkZXJIaTogIiNEOTc3NTciLCBvcmFuZ2VIaTogIiNDNDVFM0UiLCBvcmFuZ2VEaW06ICIjQjU1QTNDIiwKICAgICAgY3JlYW06ICIjMkIyNTIxIiwgbXV0ZWQ6ICIjN0Q3MjZBIiwgZ29sZDogIiNFNUE5M0MiLCBleWU6ICIjMkIyNTIxIiwgYmx1c2g6ICIjRjc5QUE2IiwgaGVhcnQ6ICIjRUE1ODY4IiwKICAgICAgZ3JlZW46ICIjNEZBODY4IiwgZ3JlZW5IaTogIiM3QUNDOTAiLCBicm93bjogIiM4NDVFNDgiLCBjb2ZmZWU6ICIjNTYzODJBIiwga2JEYXJrOiAiIzc2NkM2MiIsIGtiQmFzZTogIiM1MjRBNDQiLAogICAgICBjdXA6ICIjRkZGRkZGIiwgZ2xvd1JnYjogIjIxNywgMTE5LCA4NyIKICAgIH0KICB9OwogIGNvbnN0IFBBTEVUVEVfTElTVCA9IFsidGVycmFjb3R0YSIsICJtYXRjaGEiLCAidmlvbGV0IiwgImNyZWFtIl07CgogIC8vIF9fVVNFUl9QUkVTRVRfTUFSS0VSX18KICBjb25zdCBDRkcgPSB7CiAgICB1c2VybmFtZTogIndvcmxkIiwKICAgIHRhZ2xpbmU6ICJTdGF5IGNhbG0gwrcgU2hpcCBjbGVhbmx5IMK3IFRha2UgYSBicmVhayIsCiAgICB0b3BMZWZ0OiAiUGl4ZWxEZXNrIFdvcmtzcGFjZSIsCiAgICB0b3BSaWdodDogIlRha2UgYSBzaG9ydCBicmVhayBpZiB5b3UgZmVlbCB0aXJlZCIsCiAgICB6b25lMVRpdGxlOiAiV09SSyDCtyBUT09MUyIsCiAgICB6b25lMlRpdGxlOiAiUFJPSkVDVFMgwrcgRE9DUyIsCiAgICB0aGVtZTogInRlcnJhY290dGEiLAogICAgc2hvd1pvbmVzOiB0cnVlLAogICAgc2hvd0Nsb2NrOiB0cnVlLAogICAgd2F0ZXJtYXJrOiBmYWxzZQogIH07CgogIGxldCBDID0gUEFMRVRURVNbQ0ZHLnRoZW1lXSB8fCBQQUxFVFRFUy50ZXJyYWNvdHRhOwoKICBjb25zdCBDTEFXRCA9IHsKICAgIHR5cGVMOiBbIi4uT09PT09PT09PTy4uIiwiLi5PT09PT09PT09PLi4iLCIuLk9PRU9PT09FT08uLiIsIk9PT09FT09PT0VPTy4uIiwiT09PT09PT09PT09PT08iLCIuLk9PT09PT09PT09PTyIsIi4uT09PT09PT09PTy4uIiwiLi5PT09PT09PT09PLi4iLCIuLi5PLk8uLk8uTy4uLiIsIi4uLk8uTy4uTy5PLi4uIl0sCiAgICB0eXBlUjogWyIuLk9PT09PT09PT08uLiIsIi4uT09PT09PT09PTy4uIiwiLi5PT0VPT09PRU9PLi4iLCIuLk9PRU9PT09FT09PTyIsIk9PT09PT09PT09PT09PIiwiT09PT09PT09PT09PLi4iLCIuLk9PT09PT09PT08uLiIsIi4uT09PT09PT09PTy4uIiwiLi4uTy5PLi5PLk8uLi4iLCIuLi5PLk8uLk8uTy4uLiJdLAogICAgaGFwcHk6IFsiLi5PT09PT09PT09PLi4iLCIuLk9PT09PT09PT08uLiIsIi4uT09FT09PT0VPTy4uIiwiLi5PRU9FT09FT0VPLi4iLCJPT09QT09PT09PUE9PTyIsIk9PT09PT09PT09PT09PIiwiLi5PT09PT09PT09PLi4iLCIuLk9PT09PT09PT08uLiIsIi4uLk8uTy4uTy5PLi4uIiwiLi4uTy5PLi5PLk8uLi4iXSwKICAgIHNsZWVwOiBbIi4uLi4uLi4uLi4uLi4uIiwiLi5PT09PT09PT09PLi4iLCIuLk9PT09PT09PT08uLiIsIi4uT0VFRU9PRUVFTy4uIiwiT09PT09PT09PT09PT08iLCJPT09PT09PT09PT09PTyIsIi4uT09PT09PT09PTy4uIiwiLi5PT09PT09PT09PLi4iLCIuLi5PLk8uLk8uTy4uLiIsIi4uLk8uTy4uTy5PLi4uIl0sCiAgICBzdXJwcmlzZWQ6IFsiLi5PT09PT09PT09PLi4iLCIuLk9PRU9PT09FT08uLiIsIi4uT09FT09PT0VPTy4uIiwiLi5PT0VPT09PRU9PLi4iLCJPT09PT09PT09PT09PTyIsIk9PT09PT09PT09PT09PIiwiLi5PT09PT09PT09PLi4iLCIuLk9PT09PT09PT08uLiIsIi4uLk8uTy4uTy5PLi4uIiwiLi4uLi4uLi4uLi4uLi4iXQogIH07CiAgY29uc3QgUExBTlQgPSBbIi4uLi5HRy4uLi4iLCIuLkdHR0dHRy4uIiwiLkdHTEdHTEdHLiIsIi4uR0dHR0dHLi4iLCIuLi4uR0cuLi4uIiwiLi4uR0dHRy4uLiIsIi4uQkJCQkJCLi4iLCIuLkJUVFRUQi4uIiwiLi4uQkJCQi4uLiIsIi4uLkJCQkIuLi4iXTsKICBjb25zdCBDT0ZGRUUgPSBbIi5DQ0NDQ0NDQ0NDLiIsIi5DTExMTExMTExDLiIsIi5DQ0NDQ0NDQ0NDQyIsIi5DQ0NDQ0NDQy5DQyIsIi5DQ0NDQ0NDQ0NDQyIsIi4uQ0NDQ0NDQ0MuLiIsIi4uLkRERERERC4uLiJdOwogIGNvbnN0IEtCID0gewogICAgYmFzZTogWyIuRERERERERERERERERERERERELiIsIkRES0RLREtES0RLREtES0RLREREIiwiRERLREtES0RZREtES0RLREtEREQiLCJEREtLREtZWVlZWVlLREtES0RERCIsIkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwiLkJCQkJCQkJCQkJCQkJCQkJCQi4iXSwKICAgIGxlZnQ6IFsiLkRERERERERERERERERERERERC4iLCJERFlEWURLREtES0RLREtES0RERCIsIkRES0RZREtEWURLREtES0RLREREIiwiRERLS0RLWVlZWVlZS0RLREtEREQiLCJCQkJCQkJCQkJCQkJCQkJCQkJCQiIsIi5CQkJCQkJCQkJCQkJCQkJCQkIuIl0sCiAgICByaWdodDogWyIuRERERERERERERERERERERERELiIsIkRES0RLREtES0RLRFlEWURLREREIiwiRERLREtES0RZREtES0RZREtEREQiLCJEREtLREtZWVlZWVlLREtES0RERCIsIkJCQkJCQkJCQkJCQkJCQkJCQkJCIiwiLkJCQkJCQkJCQkJCQkJCQkJCQi4iXQogIH07CiAgY29uc3QgU1BBUks5ID0gWyIuLi4uKi4uLi4iLCIuLi4uKi4uLi4iLCIuKi4uKi4uKi4iLCIuLioqKioqLi4iLCIqKioqKioqKioiLCIuLioqKioqLi4iLCIuKi4uKi4uKi4iLCIuLi4uKi4uLi4iLCIuLi4uKi4uLi4iXTsKICBjb25zdCBTUEFSSzUgPSBbIi4uKi4uIiwiLi4qLi4iLCIqKioqKiIsIi4uKi4uIiwiLi4qLi4iXTsKICBjb25zdCBIRUFSVDcgPSBbIi4jIy4jIy4iLCIjIyMjIyMjIiwiIyMjIyMjIyIsIi4jIyMjIy4iLCIuLiMjIy4uIiwiLi4uIy4uLiJdOwogIGNvbnN0IEVYQ0wgPSBbIi4jIy4iLCIjIyMjIiwiIyMjIyIsIi4jIy4iLCIuIyMuIiwiLi4uLiIsIi4jIy4iLCIuIyMuIl07CiAgY29uc3QgWlNNID0gWyIjIyMjIiwiLi4jLiIsIi4jLi4iLCIjIyMjIl07CiAgY29uc3QgWkxHID0gWyIjIyMjIyIsIi4uLiMuIiwiLi4jLi4iLCIuIy4uLiIsIiMjIyMjIl07CgogIGZ1bmN0aW9uIGRyYXdTcHJpdGUodCwgZ3JpZCwgb3gsIG95LCBzLCBwYWwpIHsKICAgIGZvciAobGV0IHIgPSAwOyByIDwgZ3JpZC5sZW5ndGg7IHIrKykgewogICAgICBjb25zdCByb3cgPSBncmlkW3JdOwogICAgICBmb3IgKGxldCBjID0gMDsgYyA8IHJvdy5sZW5ndGg7IGMrKykgewogICAgICAgIGNvbnN0IGNoID0gcm93W2NdOwogICAgICAgIGlmIChjaCAhPT0gIi4iICYmIHBhbFtjaF0pIHsKICAgICAgICAgIHQuZmlsbFN0eWxlID0gcGFsW2NoXTsKICAgICAgICAgIHQuZmlsbFJlY3QoTWF0aC5yb3VuZChveCArIGMgKiBzKSwgTWF0aC5yb3VuZChveSArIHIgKiBzKSwgcywgcyk7CiAgICAgICAgfQogICAgICB9CiAgICB9CiAgfQoKICBmdW5jdGlvbiBkcmF3RnJhbWUodCwgeDAsIHkwLCB4MSwgeTEsIGZpbGwsIGJvcmRlciwgdGl0bGUsIGFjY2VudCwgYmFySCA9IDQwKSB7CiAgICBjb25zdCB3ID0geDEgLSB4MCwgaCA9IHkxIC0geTA7CiAgICB0LmZpbGxTdHlsZSA9IGJvcmRlcjsKICAgIHQuZmlsbFJlY3QoeDAgKyA2LCB5MCwgdyAtIDEyLCBoKTsKICAgIHQuZmlsbFJlY3QoeDAsIHkwICsgNiwgdywgaCAtIDEyKTsKICAgIHQuZmlsbFJlY3QoeDAgKyAzLCB5MCArIDMsIHcgLSA2LCBoIC0gNik7CiAgICB0LmZpbGxTdHlsZSA9IGZpbGw7CiAgICB0LmZpbGxSZWN0KHgwICsgNiwgeTAgKyAzLCB3IC0gMTIsIGggLSA2KTsKICAgIHQuZmlsbFJlY3QoeDAgKyAzLCB5MCArIDYsIHcgLSA2LCBoIC0gMTIpOwogICAgdC5maWxsU3R5bGUgPSBDLmJhckJnOwogICAgdC5maWxsUmVjdCh4MCArIDYsIHkwICsgMywgdyAtIDEyLCBiYXJIIC0gMyk7CiAgICB0LmZpbGxSZWN0KHgwICsgMywgeTAgKyA2LCB3IC0gNiwgYmFySCAtIDYpOwogICAgdC5maWxsU3R5bGUgPSBib3JkZXI7CiAgICB0LmZpbGxSZWN0KHgwICsgMywgeTAgKyBiYXJILCB3IC0gNiwgMyk7CiAgICBbYWNjZW50LCBDLmdvbGQsIEMuYm9yZGVyRGltXS5mb3JFYWNoKChjb2wsIGkpID0+IHsKICAgICAgdC5maWxsU3R5bGUgPSBjb2w7CiAgICAgIHQuZmlsbFJlY3QoeDAgKyAxOCArIGkgKiAyMCwgeTAgKyAxNiwgMTAsIDEwKTsKICAgIH0pOwogICAgaWYgKHRpdGxlKSB7CiAgICAgIHQuZmlsbFN0eWxlID0gQy5jcmVhbTsKICAgICAgdC5mb250ID0gJzYwMCAxOHB4ICJNaWNyb3NvZnQgWWFIZWkgVUkiLCAiU2Vnb2UgVUkiLCBzYW5zLXNlcmlmJzsKICAgICAgdC50ZXh0QmFzZWxpbmUgPSAidG9wIjsKICAgICAgdC5maWxsVGV4dCh0aXRsZSwgeDAgKyA4OCwgeTAgKyAxMCk7CiAgICB9CiAgfQoKICBsZXQgbGF5b3V0ID0ge307CiAgZnVuY3Rpb24gcmVidWlsZFN0YXRpY0JnKCkgewogICAgQyA9IFBBTEVUVEVTW0NGRy50aGVtZV0gfHwgUEFMRVRURVMudGVycmFjb3R0YTsKICAgIGJjdHguZmlsbFN0eWxlID0gQy5iZ0RlZXA7CiAgICBiY3R4LmZpbGxSZWN0KDAsIDAsIFcsIEgpOwogICAgYmN0eC5maWxsU3R5bGUgPSBDLmdyaWREb3Q7CiAgICBmb3IgKGxldCB5ID0gMjQ7IHkgPCBIIC0gNDQ7IHkgKz0gMzIpIHsKICAgICAgZm9yIChsZXQgeCA9IDI0OyB4IDwgVzsgeCArPSAzMikgYmN0eC5maWxsUmVjdCh4LCB5LCAyLCAyKTsKICAgIH0KCiAgICBiY3R4LnRleHRCYXNlbGluZSA9ICJ0b3AiOwogICAgaWYgKENGRy50b3BMZWZ0KSB7CiAgICAgIGJjdHguZmlsbFN0eWxlID0gQy5ib3JkZXJIaTsKICAgICAgYmN0eC5mb250ID0gJzcwMCAxOHB4ICJNaWNyb3NvZnQgWWFIZWkgVUkiLCAiU2Vnb2UgVUkiLCBzYW5zLXNlcmlmJzsKICAgICAgYmN0eC5maWxsVGV4dChDRkcudG9wTGVmdCwgNzAsIDE0KTsKICAgIH0KICAgIGlmIChDRkcudG9wUmlnaHQpIHsKICAgICAgYmN0eC5maWxsU3R5bGUgPSBDLm11dGVkOwogICAgICBiY3R4LmZvbnQgPSAnNDAwIDE3cHggIk1pY3Jvc29mdCBZYUhlaSBVSSIsICJTZWdvZSBVSSIsIHNhbnMtc2VyaWYnOwogICAgICBjb25zdCB3ID0gYmN0eC5tZWFzdXJlVGV4dChDRkcudG9wUmlnaHQpLndpZHRoOwogICAgICBiY3R4LmZpbGxUZXh0KENGRy50b3BSaWdodCwgVyAtIDQ4IC0gdywgMTUpOwogICAgfQogICAgaWYgKENGRy50b3BMZWZ0IHx8IENGRy50b3BSaWdodCkgewogICAgICBiY3R4LmZpbGxTdHlsZSA9IEMuZ3JpZERvdDsKICAgICAgYmN0eC5maWxsUmVjdCg3MCwgNDQsIFcgLSAxMTgsIDIpOwogICAgfQoKICAgIGlmIChDRkcuc2hvd1pvbmVzKSB7CiAgICAgIGRyYXdGcmFtZShiY3R4LCA3MCwgNTQsIDg3MCwgNTI0LCBDLmJnQ2FyZCwgQy5ib3JkZXJEaW0sIENGRy56b25lMVRpdGxlLCBDLmJvcmRlckhpLCA0MCk7CiAgICAgIGRyYXdGcmFtZShiY3R4LCA3MCwgNTQ4LCA4NzAsIDEwMjYsIEMuYmdDYXJkMiwgQy5ib3JkZXJEaW0sIENGRy56b25lMlRpdGxlLCBDLmdvbGQsIDQwKTsKICAgICAgZHJhd0ZyYW1lKGJjdHgsIDkwMCwgNTQsIFcgLSA0OCwgMTAyNiwgQy5iZ1N0YWdlLCBDLmJvcmRlckhpLCAiIiwgQy5ib3JkZXJIaSwgNDApOwogICAgICBsYXlvdXQgPSB7IHN4MDogOTAwLCBzeTA6IDU0LCBzeDE6IFcgLSA0OCwgc3kxOiAxMDI2LCBkZXNrWTogNjYwLCBjeDogMTI0MCwgcGxhbnRYOiA5OTAsIGNvZmZlZVg6IDE2MTggfTsKICAgIH0gZWxzZSB7CiAgICAgIGRyYXdGcmFtZShiY3R4LCAzNjAsIDExMCwgMTU2MCwgOTYwLCBDLmJnU3RhZ2UsIEMuYm9yZGVySGksICIiLCBDLmJvcmRlckhpLCA0Mik7CiAgICAgIGxheW91dCA9IHsgc3gwOiAzNjAsIHN5MDogMTEwLCBzeDE6IDE1NjAsIHN5MTogOTYwLCBkZXNrWTogNjQwLCBjeDogODIwLCBwbGFudFg6IDQ4MCwgY29mZmVlWDogMTMyMCB9OwogICAgfQogICAgbGF5b3V0LnN0YWdlQ3ggPSAobGF5b3V0LnN4MCArIGxheW91dC5zeDEpIC8gMjsKICAgIGxheW91dC5jbGF3ZEJhc2VZID0gbGF5b3V0LmRlc2tZIC0gMjIyOwoKICAgIGNvbnN0IGRZID0gbGF5b3V0LmRlc2tZOwogICAgYmN0eC5maWxsU3R5bGUgPSBDLmJvcmRlckhpOwogICAgYmN0eC5maWxsUmVjdChsYXlvdXQuc3gwICsgNDgsIGRZLCBsYXlvdXQuc3gxIC0gbGF5b3V0LnN4MCAtIDk2LCA5KTsKICAgIGJjdHguZmlsbFN0eWxlID0gQy5vcmFuZ2VEaW07CiAgICBiY3R4LmZpbGxSZWN0KGxheW91dC5zeDAgKyA0OCwgZFkgKyA5LCBsYXlvdXQuc3gxIC0gbGF5b3V0LnN4MCAtIDk2LCA5KTsKCiAgICBkcmF3U3ByaXRlKGJjdHgsIFBMQU5ULCBsYXlvdXQucGxhbnRYLCBkWSAtIDkwLCA5LCB7IEc6IEMuZ3JlZW4sIEw6IEMuZ3JlZW5IaSwgQjogQy5icm93biwgVDogQy5ib3JkZXJIaSB9KTsKICAgIGRyYXdTcHJpdGUoYmN0eCwgQ09GRkVFLCBsYXlvdXQuY29mZmVlWCwgZFkgLSA2MywgOSwgeyBDOiBDLmN1cCwgTDogQy5jb2ZmZWUsIEQ6IEMuYm9yZGVyRGltIH0pOwoKICAgIGlmIChDRkcudGFnbGluZSkgewogICAgICBiY3R4LmZvbnQgPSAnNDAwIDIycHggIk1pY3Jvc29mdCBZYUhlaSBVSSIsICJTZWdvZSBVSSIsIHNhbnMtc2VyaWYnOwogICAgICBiY3R4LmZpbGxTdHlsZSA9IEMubXV0ZWQ7CiAgICAgIGNvbnN0IHN3ID0gYmN0eC5tZWFzdXJlVGV4dChDRkcudGFnbGluZSkud2lkdGg7CiAgICAgIGJjdHguZmlsbFRleHQoQ0ZHLnRhZ2xpbmUsIE1hdGgucm91bmQobGF5b3V0LnN0YWdlQ3ggLSBzdyAvIDIpLCBkWSArIDE1NCk7CiAgICB9CiAgICBpZiAoQ0ZHLndhdGVybWFyaykgewogICAgICBiY3R4LmZvbnQgPSAnNDAwIDE0cHggQ29uc29sYXMsIG1vbm9zcGFjZSc7CiAgICAgIGJjdHguZmlsbFN0eWxlID0gQy5ib3JkZXJEaW07CiAgICAgIGNvbnN0IHdtID0gInBpeGVsZGVzay1kYXJrIMK3IGZyZWUgZGVtbyI7CiAgICAgIGJjdHguZmlsbFRleHQod20sIGxheW91dC5zeDEgLSAyNCAtIGJjdHgubWVhc3VyZVRleHQod20pLndpZHRoLCBsYXlvdXQuc3kxIC0gMzApOwogICAgfQogICAgY3R4LmRyYXdJbWFnZShiZywgMCwgMCk7CiAgfQoKICBsZXQgcGV0VGltZXIgPSAwOwogIGNvbnN0IGhlYXJ0cyA9IFtdOwogIHdpbmRvdy5hZGRFdmVudExpc3RlbmVyKCJtb3VzZW1vdmUiLCAoZSkgPT4gewogICAgY29uc3QgbHggPSAoZS5jbGllbnRYIC8gd2luZG93LmlubmVyV2lkdGgpICogVzsKICAgIGNvbnN0IGx5ID0gKGUuY2xpZW50WSAvIHdpbmRvdy5pbm5lckhlaWdodCkgKiBIOwogICAgaWYgKGx4ID4gbGF5b3V0LmN4IC0gNjAgJiYgbHggPCBsYXlvdXQuY3ggKyAzNDAgJiYgbHkgPiBsYXlvdXQuY2xhd2RCYXNlWSAtIDQwICYmIGx5IDwgbGF5b3V0LmRlc2tZICsgMzApIHsKICAgICAgaWYgKHBldFRpbWVyIDw9IDAuMSkgewogICAgICAgIGhlYXJ0cy5wdXNoKHsgeDogbGF5b3V0LmN4ICsgMjYwICsgKE1hdGgucmFuZG9tKCkgLSAwLjUpICogNDAsIHk6IGxheW91dC5jbGF3ZEJhc2VZIC0gMTAsIHZ5OiAtNDIsIGxpZmU6IDEuNCwgc2NhbGU6IDggfSk7CiAgICAgIH0KICAgICAgcGV0VGltZXIgPSAyLjY7CiAgICB9CiAgfSk7CiAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoIm1vdXNlZG93biIsIChlKSA9PiB7CiAgICBjb25zdCBseCA9IChlLmNsaWVudFggLyB3aW5kb3cuaW5uZXJXaWR0aCkgKiBXOwogICAgY29uc3QgbHkgPSAoZS5jbGllbnRZIC8gd2luZG93LmlubmVySGVpZ2h0KSAqIEg7CiAgICBpZiAobHggPiBsYXlvdXQuc3gwICYmIGx4IDwgbGF5b3V0LnN4MSAmJiBseSA+IGxheW91dC5zeTAgKyA0MCAmJiBseSA8IGxheW91dC5zeTEpIHsKICAgICAgcGV0VGltZXIgPSAzLjA7CiAgICAgIGhlYXJ0cy5wdXNoKHsgeDogbHggLSAyNCwgeTogbHkgLSAyNCwgdnk6IC00OCwgbGlmZTogMS41LCBzY2FsZTogOSB9KTsKICAgIH0KICB9KTsKCiAgLy8gTGl2ZWx5IFdhbGxwYXBlciBOYXRpdmUgUHJvcGVydHkgTGlzdGVuZXIKICB3aW5kb3cubGl2ZWx5UHJvcGVydHlMaXN0ZW5lciA9IGZ1bmN0aW9uKG5hbWUsIHZhbCkgewogICAgaWYgKG5hbWUgPT09ICJ1c2VybmFtZSIpIENGRy51c2VybmFtZSA9IFN0cmluZyh2YWwgfHwgIndvcmxkIik7CiAgICBlbHNlIGlmIChuYW1lID09PSAidGFnbGluZSIpIENGRy50YWdsaW5lID0gU3RyaW5nKHZhbCB8fCAiIik7CiAgICBlbHNlIGlmIChuYW1lID09PSAidG9wTGVmdCIpIENGRy50b3BMZWZ0ID0gU3RyaW5nKHZhbCB8fCAiIik7CiAgICBlbHNlIGlmIChuYW1lID09PSAidG9wUmlnaHQiKSBDRkcudG9wUmlnaHQgPSBTdHJpbmcodmFsIHx8ICIiKTsKICAgIGVsc2UgaWYgKG5hbWUgPT09ICJ6b25lMVRpdGxlIikgQ0ZHLnpvbmUxVGl0bGUgPSBTdHJpbmcodmFsIHx8ICIiKTsKICAgIGVsc2UgaWYgKG5hbWUgPT09ICJ6b25lMlRpdGxlIikgQ0ZHLnpvbmUyVGl0bGUgPSBTdHJpbmcodmFsIHx8ICIiKTsKICAgIGVsc2UgaWYgKG5hbWUgPT09ICJ0aGVtZSIpIENGRy50aGVtZSA9IHR5cGVvZiB2YWwgPT09ICJudW1iZXIiID8gKFBBTEVUVEVfTElTVFt2YWxdIHx8ICJ0ZXJyYWNvdHRhIikgOiBTdHJpbmcodmFsKTsKICAgIGVsc2UgaWYgKG5hbWUgPT09ICJzaG93Wm9uZXMiKSBDRkcuc2hvd1pvbmVzID0gISF2YWw7CiAgICBlbHNlIGlmIChuYW1lID09PSAic2hvd0Nsb2NrIikgQ0ZHLnNob3dDbG9jayA9ICEhdmFsOwogICAgcmVidWlsZFN0YXRpY0JnKCk7CiAgfTsKCiAgcmVidWlsZFN0YXRpY0JnKCk7CgogIGxldCBsYXN0VHMgPSBwZXJmb3JtYW5jZS5ub3coKSwgYWNjID0gMDsKICBmdW5jdGlvbiBmbXRDbG9jaygpIHsKICAgIGNvbnN0IGQgPSBuZXcgRGF0ZSgpOwogICAgcmV0dXJuIFtkLmdldEhvdXJzKCksIGQuZ2V0TWludXRlcygpLCBkLmdldFNlY29uZHMoKV0ubWFwKHYgPT4gU3RyaW5nKHYpLnBhZFN0YXJ0KDIsICIwIikpLmpvaW4oIjoiKTsKICB9CgogIGZ1bmN0aW9uIGRyYXdGcmFtZShub3dNcywgZHQpIHsKICAgIGNvbnN0IHRTZWMgPSBub3dNcyAvIDEwMDAsIGN5Y2xlID0gdFNlYyAlIDEyLjA7CiAgICBpZiAocGV0VGltZXIgPiAwKSBwZXRUaW1lciA9IE1hdGgubWF4KDAsIHBldFRpbWVyIC0gZHQpOwoKICAgIGNvbnN0IHsgc3gwLCBzeTAsIHN4MSwgZGVza1ksIGN4LCBjbGF3ZEJhc2VZLCBzdGFnZUN4LCBjb2ZmZWVYIH0gPSBsYXlvdXQ7CiAgICAvLyBSZWRyYXcgc3RhZ2UgaGVhZGVyIHJpZ2h0ICsgc3RhZ2UgYm9keQogICAgY3R4LmRyYXdJbWFnZShiZywgc3gxIC0gMzQwLCBzeTAgKyA0LCAzMzIsIDM0LCBzeDEgLSAzNDAsIHN5MCArIDQsIDMzMiwgMzQpOwogICAgY3R4LmRyYXdJbWFnZShiZywgc3gwICsgNiwgc3kwICsgNDYsIHN4MSAtIHN4MCAtIDEyLCBkZXNrWSArIDE0NSAtIChzeTAgKyA0NiksIHN4MCArIDYsIHN5MCArIDQ2LCBzeDEgLSBzeDAgLSAxMiwgZGVza1kgKyAxNDUgLSAoc3kwICsgNDYpKTsKCiAgICBsZXQgbW9kZSA9ICJ0eXBlIiwgbG9jYWxUID0gMDsKICAgIGlmIChwZXRUaW1lciA+IDApIHsgbW9kZSA9ICJoYXBweSI7IGxvY2FsVCA9IDMuMCAtIHBldFRpbWVyOyB9CiAgICBlbHNlIGlmIChjeWNsZSA8IDQuNSkgeyBtb2RlID0gInR5cGUiOyBsb2NhbFQgPSBjeWNsZTsgfQogICAgZWxzZSBpZiAoY3ljbGUgPCA3LjUpIHsgbW9kZSA9ICJoYXBweSI7IGxvY2FsVCA9IGN5Y2xlIC0gNC41OyB9CiAgICBlbHNlIGlmIChjeWNsZSA8IDExLjEpIHsgbW9kZSA9ICJzbGVlcCI7IGxvY2FsVCA9IGN5Y2xlIC0gNy41OyB9CiAgICBlbHNlIHsgbW9kZSA9ICJ3YWtlIjsgbG9jYWxUID0gY3ljbGUgLSAxMS4xOyB9CgogICAgY29uc3QgaXNTbGVlcCA9IG1vZGUgPT09ICJzbGVlcCI7CiAgICBjb25zdCBkb3RPbiA9IE1hdGguZmxvb3IodFNlYyAqIDIpICUgMiA9PT0gMDsKICAgIGNvbnN0IHN0YXR1c1ggPSBDRkcuc2hvd0Nsb2NrID8gc3gxIC0gMjQ4IDogc3gxIC0gMTI2OwogICAgY3R4LmZpbGxTdHlsZSA9IGlzU2xlZXAgPyAoZG90T24gPyBDLmdvbGQgOiBDLmJvcmRlckRpbSkgOiAoZG90T24gPyBDLmdyZWVuIDogQy5ib3JkZXJEaW0pOwogICAgY3R4LmZpbGxSZWN0KHN0YXR1c1gsIHN5MCArIDE2LCAxMCwgMTApOwogICAgY3R4LmZvbnQgPSAnNzAwIDE1cHggQ29uc29sYXMsICJDb3VyaWVyIE5ldyIsIG1vbm9zcGFjZSc7CiAgICBjdHgudGV4dEJhc2VsaW5lID0gInRvcCI7CiAgICBjdHguZmlsbFN0eWxlID0gaXNTbGVlcCA/IEMuZ29sZCA6IEMuY3JlYW07CiAgICBjdHguZmlsbFRleHQoaXNTbGVlcCA/ICJTTEVFUCAiIDogIk9OTElORSIsIHN0YXR1c1ggKyAxOCwgc3kwICsgMTMpOwogICAgaWYgKENGRy5zaG93Q2xvY2spIHsKICAgICAgY3R4LmZpbGxTdHlsZSA9IEMubXV0ZWQ7CiAgICAgIGN0eC5maWxsVGV4dCgiwrcgIiArIGZtdENsb2NrKCksIHN0YXR1c1ggKyA4OCwgc3kwICsgMTMpOwogICAgfQoKICAgIGNvbnN0IGdsb3dBID0gbW9kZSA9PT0gImhhcHB5IiA/IDAuMTQgOiAoaXNTbGVlcCA/IDAuMDUgOiAwLjA5KTsKICAgIGNvbnN0IGcgPSBjdHguY3JlYXRlUmFkaWFsR3JhZGllbnQoY3ggKyAxNDAsIGNsYXdkQmFzZVkgKyAxMTAsIDEwLCBjeCArIDE0MCwgY2xhd2RCYXNlWSArIDExMCwgMjIwKTsKICAgIGcuYWRkQ29sb3JTdG9wKDAsIGByZ2JhKCR7Qy5nbG93UmdifSwgJHtnbG93QX0pYCk7CiAgICBnLmFkZENvbG9yU3RvcCgxLCBgcmdiYSgke0MuZ2xvd1JnYn0sIDApYCk7CiAgICBjdHguZmlsbFN0eWxlID0gZzsKICAgIGN0eC5maWxsUmVjdChjeCAtIDgwLCBjbGF3ZEJhc2VZIC0gOTAsIDQ0MCwgMzgwKTsKCiAgICBkcmF3U3ByaXRlKGN0eCwgU1BBUks5LCBzeDAgKyA3Niwgc3kwICsgMTQyLCA2LCB7ICIqIjogTWF0aC5mbG9vcih0U2VjICogMi4yKSAlIDIgPT09IDAgPyBDLmdvbGQgOiBDLmJvcmRlckRpbSB9KTsKICAgIGRyYXdTcHJpdGUoY3R4LCBTUEFSSzUsIHN4MSAtIDE0Miwgc3kwICsgMTY2LCA2LCB7ICIqIjogTWF0aC5mbG9vcih0U2VjICogMS43ICsgMSkgJSAyID09PSAwID8gQy5vcmFuZ2VIaSA6IEMuYm9yZGVyRGltIH0pOwogICAgZHJhd1Nwcml0ZShjdHgsIFNQQVJLNSwgc3gxIC0gMjEyLCBzeTAgKyAzMDYsIDQsIHsgIioiOiBNYXRoLmZsb29yKHRTZWMgKiAyLjYgKyAyKSAlIDIgPT09IDAgPyBDLmdvbGQgOiBDLmJvcmRlckRpbSB9KTsKCiAgICBjb25zdCBzcCA9IE1hdGguZmxvb3IodFNlYyAqIDMuNSkgJSA0LCBzZHkgPSAtc3AgKiA3LCBzZHggPSBzcCAlIDIgPT09IDEgPyA1IDogMDsKICAgIGN0eC5nbG9iYWxBbHBoYSA9IDAuODUgLSBzcCAqIDAuMTg7CiAgICBjdHguZmlsbFN0eWxlID0gQy5tdXRlZDsKICAgIGN0eC5maWxsUmVjdChjb2ZmZWVYICsgMjcgKyBzZHgsIGRlc2tZIC0gOTAgKyBzZHksIDksIDkpOwogICAgY3R4LmZpbGxSZWN0KGNvZmZlZVggKyAzNiAtIHNkeCwgZGVza1kgLSAxMDEgKyBzZHksIDksIDkpOwogICAgY3R4LmZpbGxSZWN0KGNvZmZlZVggKyA3MiArIHNkeCwgZGVza1kgLSA5MCArIHNkeSwgOSwgOSk7CiAgICBjdHguZ2xvYmFsQWxwaGEgPSAxOwoKICAgIGxldCBrYlNwcml0ZSA9IEtCLmJhc2U7CiAgICBpZiAobW9kZSA9PT0gInR5cGUiKSB7CiAgICAgIGNvbnN0IGhpID0gTWF0aC5mbG9vcihsb2NhbFQgKiA3LjUpLCBsZWZ0ID0gaGkgJSAyID09PSAwOwogICAgICBkcmF3U3ByaXRlKGN0eCwgbGVmdCA/IENMQVdELnR5cGVMIDogQ0xBV0QudHlwZVIsIGN4LCBjbGF3ZEJhc2VZICsgKGhpICUgMiA9PT0gMSA/IDQgOiAwKSwgMjAsIHsgTzogQy5ib3JkZXJIaSwgRTogQy5leWUgfSk7CiAgICAgIGtiU3ByaXRlID0gbGVmdCA/IEtCLmxlZnQgOiBLQi5yaWdodDsKICAgICAgY3R4LmZpbGxTdHlsZSA9IGxlZnQgPyBDLmdvbGQgOiBDLm9yYW5nZUhpOwogICAgICBjdHguZmlsbFJlY3QobGVmdCA/IGN4ICsgMTAgOiBjeCArIDI1OCwgZGVza1kgLSA3OCwgOCwgOCk7CiAgICB9IGVsc2UgaWYgKG1vZGUgPT09ICJoYXBweSIpIHsKICAgICAgY29uc3QgYiA9IGxvY2FsVCA8IDAuNSA/IC1NYXRoLnJvdW5kKE1hdGguc2luKChsb2NhbFQgLyAwLjUpICogTWF0aC5QSSkgKiAyNCkgOiAwOwogICAgICBkcmF3U3ByaXRlKGN0eCwgQ0xBV0QuaGFwcHksIGN4LCBjbGF3ZEJhc2VZICsgYiwgMjAsIHsgTzogQy5ib3JkZXJIaSwgRTogQy5leWUsIFA6IEMuYmx1c2ggfSk7CiAgICAgIGRyYXdTcHJpdGUoY3R4LCBIRUFSVDcsIGN4ICsgMjc2LCBjbGF3ZEJhc2VZIC0gNDYgKyBNYXRoLnJvdW5kKE1hdGguc2luKHRTZWMgKiAzLjIpICogOCksIDksIHsgIiMiOiBDLmhlYXJ0IH0pOwogICAgfSBlbHNlIGlmIChtb2RlID09PSAic2xlZXAiKSB7CiAgICAgIGRyYXdTcHJpdGUoY3R4LCBDTEFXRC5zbGVlcCwgY3gsIGNsYXdkQmFzZVkgKyAxMCArIChNYXRoLmZsb29yKGxvY2FsVCAqIDEuNCkgJSAyID09PSAxID8gNCA6IDApLCAyMCwgeyBPOiBDLmJvcmRlckhpLCBFOiBDLmV5ZSB9KTsKICAgICAgY29uc3QgemMgPSAobG9jYWxUICogMC42NSkgJSAxLCB6ZHkgPSAtTWF0aC5yb3VuZCh6YyAqIDM0KTsKICAgICAgY3R4Lmdsb2JhbEFscGhhID0gTWF0aC5zaW4oemMgKiBNYXRoLlBJKTsKICAgICAgZHJhd1Nwcml0ZShjdHgsIFpTTSwgY3ggKyAyNjYsIGNsYXdkQmFzZVkgKyAxOCArIHpkeSwgNywgeyAiIyI6IEMubXV0ZWQgfSk7CiAgICAgIGRyYXdTcHJpdGUoY3R4LCBaTEcsIGN4ICsgMzA4LCBjbGF3ZEJhc2VZIC0gNDIgKyB6ZHksIDgsIHsgIiMiOiBDLmdvbGQgfSk7CiAgICAgIGN0eC5nbG9iYWxBbHBoYSA9IDE7CiAgICB9IGVsc2UgewogICAgICBjb25zdCBwID0gTWF0aC5taW4oMSwgbG9jYWxUIC8gMC42NSksIGp5ID0gLU1hdGgucm91bmQoTWF0aC5zaW4ocCAqIE1hdGguUEkpICogNDQpOwogICAgICBkcmF3U3ByaXRlKGN0eCwgQ0xBV0Quc3VycHJpc2VkLCBjeCwgY2xhd2RCYXNlWSArIGp5LCAyMCwgeyBPOiBDLmJvcmRlckhpLCBFOiBDLmV5ZSB9KTsKICAgICAgaWYgKGxvY2FsVCA8IDAuNykgZHJhd1Nwcml0ZShjdHgsIEVYQ0wsIGN4ICsgMTIyLCBjbGF3ZEJhc2VZIC0gMTA4ICsgTWF0aC5yb3VuZChqeSAqIDAuNCksIDksIHsgIiMiOiBNYXRoLmZsb29yKGxvY2FsVCAqIDEyKSAlIDIgPT09IDAgPyBDLmdvbGQgOiBDLm9yYW5nZUhpIH0pOwogICAgfQoKICAgIGZvciAobGV0IGkgPSBoZWFydHMubGVuZ3RoIC0gMTsgaSA+PSAwOyBpLS0pIHsKICAgICAgY29uc3QgaCA9IGhlYXJ0c1tpXTsgaC55ICs9IGgudnkgKiBkdDsgaC5saWZlIC09IGR0OwogICAgICBpZiAoaC5saWZlIDw9IDApIHsgaGVhcnRzLnNwbGljZShpLCAxKTsgY29udGludWU7IH0KICAgICAgY3R4Lmdsb2JhbEFscGhhID0gTWF0aC5taW4oMSwgaC5saWZlIC8gMC41KTsKICAgICAgZHJhd1Nwcml0ZShjdHgsIEhFQVJUNywgaC54LCBoLnksIGguc2NhbGUsIHsgIiMiOiBDLmhlYXJ0IH0pOwogICAgICBjdHguZ2xvYmFsQWxwaGEgPSAxOwogICAgfQoKICAgIGRyYXdTcHJpdGUoY3R4LCBrYlNwcml0ZSwgY3ggKyAyNiwgZGVza1kgLSA2NiwgMTEsIHsgRDogQy5rYkRhcmssIEs6IEMuY3VwLCBZOiBDLmdvbGQsIEI6IEMua2JCYXNlIH0pOwoKICAgIGNvbnN0IGhlcm9CYXNlID0gYD4gaGVsbG8sICR7Q0ZHLnVzZXJuYW1lfWA7CiAgICBjdHguZm9udCA9ICc3MDAgMzhweCBDb25zb2xhcywgIk1pY3Jvc29mdCBZYUhlaSBVSSIsIG1vbm9zcGFjZSc7CiAgICBjdHgudGV4dEJhc2VsaW5lID0gInRvcCI7CiAgICBjb25zdCBmdWxsVyA9IGN0eC5tZWFzdXJlVGV4dChoZXJvQmFzZSArICJfIikud2lkdGg7CiAgICBjb25zdCBoeCA9IE1hdGgucm91bmQoc3RhZ2VDeCAtIGZ1bGxXIC8gMik7CiAgICBjdHguZmlsbFN0eWxlID0gQy5vcmFuZ2VIaTsKICAgIGN0eC5maWxsVGV4dChoZXJvQmFzZSwgaHgsIGRlc2tZICsgODIpOwogICAgaWYgKE1hdGguZmxvb3IodFNlYyAqIDIpICUgMiA9PT0gMCkgewogICAgICBjdHguZmlsbFN0eWxlID0gQy5nb2xkOwogICAgICBjdHguZmlsbFRleHQoIl8iLCBoeCArIGN0eC5tZWFzdXJlVGV4dChoZXJvQmFzZSkud2lkdGgsIGRlc2tZICsgODIpOwogICAgfQogIH0KCiAgZnVuY3Rpb24gbG9vcChub3cpIHsKICAgIGNvbnN0IGR0ID0gTWF0aC5taW4oMC4xLCAobm93IC0gbGFzdFRzKSAvIDEwMDApOwogICAgbGFzdFRzID0gbm93OyBhY2MgKz0gZHQ7CiAgICBpZiAoYWNjID49IDEgLyAzMCkgeyBkcmF3RnJhbWUobm93LCBhY2MpOyBhY2MgPSAwOyB9CiAgICByZXF1ZXN0QW5pbWF0aW9uRnJhbWUobG9vcCk7CiAgfQogIHJlcXVlc3RBbmltYXRpb25GcmFtZShsb29wKTsKfSkoKTsKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgo=";
+
+const PALETTES = {
+  terracotta: {
+    name: "Terracotta Dark", mode: "dark",
+    bg: "#141312", bgDeep: "#0F0E0E", bgCard: "#1E1C1B", bgCard2: "#191817", bgStage: "#181716", barBg: "#262321",
+    gridDot: "#2A2724", borderDim: "#3E3935", borderHi: "#D97757", orangeHi: "#EE9476", orangeDim: "#9C523A",
+    cream: "#EEE9E0", muted: "#8E867E", gold: "#F2C478", eye: "#161514", blush: "#FA9EA6", heart: "#F46672",
+    green: "#76C686", greenHi: "#A6E2AE", brown: "#845E48", coffee: "#56382A", kbDark: "#58544E", kbBase: "#363230",
+    cup: "#EEE9E0", glowRgb: "217, 119, 87"
+  },
+  matcha: {
+    name: "Matcha Terminal", mode: "dark",
+    bg: "#101512", bgDeep: "#0D120F", bgCard: "#17201A", bgCard2: "#131B16", bgStage: "#141C17", barBg: "#1C2720",
+    gridDot: "#223027", borderDim: "#364A3D", borderHi: "#6EC284", orangeHi: "#98DFAA", orangeDim: "#438053",
+    cream: "#E9F0EA", muted: "#7E8F84", gold: "#E8D482", eye: "#101512", blush: "#F7A6B2", heart: "#F46E7D",
+    green: "#8CE8A4", greenHi: "#B6F5C6", brown: "#845E48", coffee: "#56382A", kbDark: "#48594E", kbBase: "#2C3830",
+    cup: "#EEE9E0", glowRgb: "110, 194, 132"
+  },
+  violet: {
+    name: "Cyber Violet", mode: "dark",
+    bg: "#121118", bgDeep: "#0F0E15", bgCard: "#1D1A29", bgCard2: "#181623", bgStage: "#181622", barBg: "#231F31",
+    gridDot: "#2A263A", borderDim: "#423B5C", borderHi: "#A78BFA", orangeHi: "#C4B5FD", orangeDim: "#6D54B5",
+    cream: "#EFEDF8", muted: "#8D86A3", gold: "#F472B6", eye: "#121118", blush: "#FDA4AF", heart: "#FB7185",
+    green: "#7CE3A8", greenHi: "#A8F2C6", brown: "#845E48", coffee: "#56382A", kbDark: "#544E6C", kbBase: "#322E44",
+    cup: "#EEE9E0", glowRgb: "167, 139, 250"
+  },
+  cream: {
+    name: "Warm Cream", mode: "light",
+    bg: "#F6F1E7", bgDeep: "#F6F1E7", bgCard: "#FCF8F0", bgCard2: "#F9F4EA", bgStage: "#FFFDF8", barBg: "#EFE7DA",
+    gridDot: "#DED4C4", borderDim: "#C9BCAA", borderHi: "#D97757", orangeHi: "#C45E3E", orangeDim: "#B55A3C",
+    cream: "#2B2521", muted: "#7D726A", gold: "#E5A93C", eye: "#2B2521", blush: "#F79AA6", heart: "#EA5868",
+    green: "#4FA868", greenHi: "#7ACC90", brown: "#845E48", coffee: "#56382A", kbDark: "#766C62", kbBase: "#524A44",
+    cup: "#FFFFFF", glowRgb: "217, 119, 87"
+  }
+};
+
+const CLAWD = {
+  idle: ["..OOOOOOOOOO..","..OOOOOOOOOO..","..OOEOOOOEOO..","..OOEOOOOEOO..","OOOOOOOOOOOOOO","OOOOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+  typeL: ["..OOOOOOOOOO..","..OOOOOOOOOO..","..OOEOOOOEOO..","OOOOEOOOOEOO..","OOOOOOOOOOOOOO","..OOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+  typeR: ["..OOOOOOOOOO..","..OOOOOOOOOO..","..OOEOOOOEOO..","..OOEOOOOEOOOO","OOOOOOOOOOOOOO","OOOOOOOOOOOO..","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+  happy: ["..OOOOOOOOOO..","..OOOOOOOOOO..","..OOEOOOOEOO..","..OEOEOOEOEO..","OOOPOOOOOOPOOO","OOOOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+  sleep: ["..............","..OOOOOOOOOO..","..OOOOOOOOOO..","..OEEEOOEEEO..","OOOOOOOOOOOOOO","OOOOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...","...O.O..O.O..."],
+  surprised: ["..OOOOOOOOOO..","..OOEOOOOEOO..","..OOEOOOOEOO..","..OOEOOOOEOO..","OOOOOOOOOOOOOO","OOOOOOOOOOOOOO","..OOOOOOOOOO..","..OOOOOOOOOO..","...O.O..O.O...",".............."]
+};
+const PLANT = ["....GG....","..GGGGGG..",".GGLGGLGG.","..GGGGGG..","....GG....","...GGGG...","..BBBBBB..","..BTTTTB..","...BBBB...","...BBBB..."];
+const COFFEE = [".CCCCCCCCCC.",".CLLLLLLLLC.",".CCCCCCCCCCC",".CCCCCCCC.CC",".CCCCCCCCCCC","..CCCCCCCC..","...DDDDDD..."];
+const KB = {
+  base: [".DDDDDDDDDDDDDDDDDD.","DDKDKDKDKDKDKDKDKDDD","DDKDKDKDYDKDKDKDKDDD","DDKKDKYYYYYYKDKDKDDD","BBBBBBBBBBBBBBBBBBBB",".BBBBBBBBBBBBBBBBBB."],
+  left: [".DDDDDDDDDDDDDDDDDD.","DDYDYDKDKDKDKDKDKDDD","DDKDYDKDYDKDKDKDKDDD","DDKKDKYYYYYYKDKDKDDD","BBBBBBBBBBBBBBBBBBBB",".BBBBBBBBBBBBBBBBBB."],
+  right: [".DDDDDDDDDDDDDDDDDD.","DDKDKDKDKDKDYDYDKDDD","DDKDKDKDYDKDKDYDKDDD","DDKKDKYYYYYYKDKDKDDD","BBBBBBBBBBBBBBBBBBBB",".BBBBBBBBBBBBBBBBBB."]
+};
+const SPARK9 = ["....*....","....*....",".*..*..*.","..*****..","*********","..*****..",".*..*..*.","....*....","....*...."];
+const SPARK5 = ["..*..","..*..","*****","..*..","..*.."];
+const HEART7 = [".##.##.","#######","#######",".#####.","..###..","...#..."];
+const EXCL = [".##.","####","####",".##.",".##.","....",".##.",".##."];
+const ZSM = ["####","..#.",".#..","####"];
+const ZLG = ["#####","...#.","..#..",".#...","#####"];
+
+const I18N = {
+  en: {
+    navCursors: "15 Cursors", navPricing: "Free vs Pro", navGetPro: "Unlock Pro · $5.99 / ¥19.9",
+    heroPill: "RETRO PIXEL CRAB · 8-PLATFORM DARK WORKSPACE SUITE",
+    heroTitle: 'Type Your Name. Watch the <span>Pixel Crab</span> Code It Live.',
+    heroSub: "Customize your greeting, tagline, icon boxes & 4 developer palettes in real time. Export for Windows Lively Wallpaper, 15 Animated Cursors, Antigravity, Edge/Chrome, iPhone Live Lock Screen, iPad & Apple Watch.",
+    hintPet: "💡 Move mouse or click the crab on the canvas to pet it!",
+    lblName: "Your Name ( > hello, ___ )", lblTagline: "Tagline / Motto",
+    lblTopL: "Top Bar Left", lblTopR: "Top Bar Right", lblZone1: "Top Box Title", lblZone2: "Bottom Box Title",
+    lblTheme: "Color Palette (All 4 Live Preview)", lblZones: "Show Icon Boxes", lblClock: "Live Clock",
+    btnFreePng: "⬇ Free Desktop PNG (Sample)", btnProPng: "🔒 Export Clean PNG (Current Device)",
+    btnProLively: "🔒 Export Custom Lively Live HTML", btnProAgy: "🔒 Export Antigravity Typewriter SVGs",
+    btnUnlock: "🔑 Unlock Pro / Enter Key",
+    curTitle: "15 Animated Windows Pixel Crab Cursors",
+    curSub: "Hover any card to preview the cursor state. Includes 1-click Windows installer & 1-click restore to default cursors.",
+    btnFreeCur: "⬇ Download Free 3-State Cursors (GitHub Release)",
+    btnProCur: "🔒 Get All 15 Animated Cursors in Pro ($5.99 / ¥19.9)",
+    priceTitle: "Simple One-Time Pricing · Free Starter vs Pro Full Suite",
+    priceSub: "Try everything live right here first. Upgrade once for lifetime access, watermark-free exports, and all 8 platforms.",
+    freePlanTitle: "Free Starter Pack", proPlanTitle: "PixelDesk Dark Pro · Full 8-Platform Suite",
+    f1: "Live web customizer preview (all 4 palettes)", f2: "Free Terracotta desktop PNG download (with subtle badge)",
+    f3: "Windows Lively free demo (default greeting)", f4: "3-State animated pixel crab cursors (Normal / Busy / Link)",
+    p1: "Unlimited watermark-free exports (Desktop / iPhone / iPad / Watch)", p2: "All 4 developer palettes (Terracotta / Matcha / Violet / Cream)",
+    p3: "Full 15-State Animated Windows Cursors + 1-click install & restore", p4: "Customizable Lively Pro Wallpaper + Antigravity Typewriter Theme",
+    p5: "Edge & Chrome 4-Palette Theme + 31 Pixel Icons + iOS Live MP4 CLI", p6: "Offline Unlimited Customizer HTML (no internet or key needed)",
+    btnGetFree: "Download Free Starter on GitHub", btnBuyPro: "Unlock Pro Now · Instant Auto-Delivery",
+    mTitle: "Unlock PixelDesk Dark Pro", mDesc: "One-time payment. Instant automatic download of the complete 8-platform Pro ZIP + unlimited offline customizer + 15 animated cursors.",
+    mKeyLbl: "Already purchased a Pro License Key? Enter it below to unlock this page:", mKeyBtn: "Unlock"
+  },
+  zh: {
+    navCursors: "15 态鼠标指针", navPricing: "免费 vs Pro", navGetPro: "解锁 Pro · ¥19.9 / $5.99",
+    heroPill: "复古像素小蟹 · 8 端统一暗夜工作台套件",
+    heroTitle: '输入你的名字，看<span>像素小蟹</span>现场敲出来',
+    heroSub: "在线实时自定义昵称、座右铭、桌面分区框标题与 4 套高颜值配色。一键导出 Windows 动态交互桌面、15 态动态鼠标、Antigravity 打字机主题、Edge/Chrome、iPhone 实况锁屏、iPad 与 Apple Watch 全家桶。",
+    hintPet: "💡 把鼠标移到画布上点小蟹，它会脸红冒爱心哦！",
+    lblName: "你的昵称 ( > hello, ___ )", lblTagline: "副标 / 座右铭",
+    lblTopL: "桌面顶栏左侧标题", lblTopR: "桌面顶栏右侧提醒", lblZone1: "左上图标框标题", lblZone2: "左下图标框标题",
+    lblTheme: "4 套商业配色（全部可实时预览）", lblZones: "显示左侧图标分区框", lblClock: "显示右上实时时钟",
+    btnFreePng: "⬇ 免费下载基础桌面图（带微标）", btnProPng: "🔒 导出无水印高清 PNG（当前设备）",
+    btnProLively: "🔒 导出定制版 Lively 动态桌面 HTML", btnProAgy: "🔒 导出定制版 Antigravity 打字机 SVG",
+    btnUnlock: "🔑 解锁 Pro / 输入兑换码",
+    curTitle: "15 态全动态像素小蟹 Windows 鼠标指针",
+    curSub: "把鼠标移到每个卡片上即可试玩对应形态。附带双击一键启用 + 双击一键还原系统默认指针脚本。",
+    btnFreeCur: "⬇ 免费下载 3 态鼠标体验包（GitHub）",
+    btnProCur: "🔒 解锁全套 15 态动态鼠标指针（¥19.9 / $5.99）",
+    priceTitle: "一次买断，永久使用 · 免费体验版 vs Pro 全家桶",
+    priceSub: "先在这里免费在线输入名字试玩到满意，再决定是否升级 Pro 解锁全套 8 端无水印定制导出。",
+    freePlanTitle: "Free 免费体验版", proPlanTitle: "PixelDesk Dark Pro · 8 端完整商业版",
+    f1: "网页在线自定义实时预览（4 套配色均可预览）", f2: "免费导出经典暖陶橙桌面静态图（带右下角微标）",
+    f3: "Windows Lively 免费体验版动态桌面", f4: "3 态像素小蟹动态鼠标体验包（正常 / 忙碌 / 手形点击）",
+    p1: "全端无水印高清 PNG 无限导出（桌面 / iPhone / iPad / Watch）", p2: "解锁全部 4 套配色（暖陶橙 / 抹茶绿 / 赛博紫 / 奶油杏）",
+    p3: "完整 15 态动态像素小蟹 Windows 鼠标指针 + 一键安装与还原", p4: "支持软件面板改字的 Lively Pro 动态桌面 + Antigravity 打字机主题",
+    p5: "Edge & Chrome 4 配色主题 + 31 枚像素图标 + iOS 实况 MP4 生成器 + 搜狗皮肤", p6: "附赠离线无限版自定义生成器（双击即用，无需联网与激活码）",
+    btnGetFree: "去 GitHub 免费下载体验包", btnBuyPro: "立即解锁 Pro · 付款秒发全套",
+    mTitle: "解锁 PixelDesk Dark Pro 完整版", mDesc: "一次买断，付款后自动发全套 8 端 Pro 压缩包（含离线无限定制器、15 态完整动态鼠标、4 配色与 iOS 实况生成器）。",
+    mKeyLbl: "已在爱发电 / 小红书买到兑换码？输入下方立刻解锁本页全部无水印导出：", mKeyBtn: "立即解锁"
+  }
+};
+
+let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+let isPro = STORE_CONFIG.offlineProMode || localStorage.getItem("pixeldesk_pro_unlocked") === "1";
+
+const state = {
+  device: "desktop",
+  name: "world",
+  tagline: "Stay calm · Ship cleanly · Take a break",
+  topLeft: "PixelDesk Workspace",
+  topRight: "Take a short break if you feel tired",
+  zone1: "WORK · TOOLS",
+  zone2: "PROJECTS · DOCS",
+  theme: "terracotta",
+  showZones: true,
+  showClock: true
+};
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => { t.style.display = "none"; }, 3200);
+}
+
+function applyI18n() {
+  const dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) {
+      let txt = dict[k];
+      if (isPro) txt = txt.replace(/^🔒\s*/, "✨ ");
+      if (k === "heroTitle") el.innerHTML = txt;
+      else el.textContent = txt;
+    }
+  });
+  document.querySelectorAll(".pro-lock").forEach(el => {
+    el.style.display = isPro ? "none" : "inline";
+  });
+  document.getElementById("proStatusBadge").style.display = isPro ? "inline-flex" : "none";
+  if (isPro) {
+    document.getElementById("navProBtn").style.display = "none";
+    document.getElementById("btnOpenKey").style.display = "none";
+  }
+}
+
+// Pure JS SHA-256 fallback (works over both https:// and local file://)
+async function sha256Hex(str) {
+  if (window.crypto && window.crypto.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  // Minimal SHA-256 fallback
+  const K = [1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
+  const r = (n, x) => (x >>> n) | (x << (32 - n));
+  let b = Array.from(new TextEncoder().encode(str));
+  const l = b.length * 8; b.push(0x80);
+  while ((b.length % 64) !== 56) b.push(0);
+  for (let i = 7; i >= 0; i--) b.push((l / Math.pow(2, i * 8)) & 255);
+  let H = [1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+  for (let i = 0; i < b.length; i += 64) {
+    const W = new Array(64);
+    for (let j = 0; j < 16; j++) W[j] = (b[i+j*4]<<24)|(b[i+j*4+1]<<16)|(b[i+j*4+2]<<8)|b[i+j*4+3];
+    for (let j = 16; j < 64; j++) W[j] = ((r(17,W[j-2])^r(19,W[j-2])^(W[j-2]>>>10)) + W[j-7] + (r(7,W[j-15])^r(18,W[j-15])^(W[j-15]>>>3)) + W[j-16]) | 0;
+    let [a,b1,c,d,e,f,g,h] = H;
+    for (let j = 0; j < 64; j++) {
+      const t1 = (h + (r(6,e)^r(11,e)^r(25,e)) + ((e&f)^(~e&g)) + K[j] + W[j]) | 0;
+      const t2 = ((r(2,a)^r(13,a)^r(22,a)) + ((a&b1)^(a&c)^(b1&c))) | 0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b1; b1=a; a=(t1+t2)|0;
+    }
+    H = [H[0]+a,H[1]+b1,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x => x|0);
+  }
+  return H.map(x => (x>>>0).toString(16).padStart(8,"0")).join("");
+}
+
+// Drawing Utilities
+function drawSprite(t, grid, ox, oy, s, pal) {
+  for (let r = 0; r < grid.length; r++) {
+    const row = grid[r];
+    for (let c = 0; c < row.length; c++) {
+      const ch = row[c];
+      if (ch !== "." && pal[ch]) {
+        t.fillStyle = pal[ch];
+        t.fillRect(Math.round(ox + c * s), Math.round(oy + r * s), s, s);
+      }
+    }
+  }
+}
+
+function drawFrame(t, x0, y0, x1, y1, fill, border, C, title, accent, barH = 40, thk = 3, crn = 6) {
+  const w = x1 - x0, h = y1 - y0;
+  t.fillStyle = border;
+  t.fillRect(x0 + crn, y0, w - crn * 2, h);
+  t.fillRect(x0, y0 + crn, w, h - crn * 2);
+  t.fillRect(x0 + thk, y0 + thk, w - thk * 2, h - thk * 2);
+  t.fillStyle = fill;
+  t.fillRect(x0 + crn, y0 + thk, w - crn * 2, h - thk * 2);
+  t.fillRect(x0 + thk, y0 + crn, w - thk * 2, h - crn * 2);
+  t.fillStyle = C.barBg;
+  t.fillRect(x0 + crn, y0 + thk, w - crn * 2, barH - thk);
+  t.fillRect(x0 + thk, y0 + crn, w - thk * 2, barH - crn);
+  t.fillStyle = border;
+  t.fillRect(x0 + thk, y0 + barH, w - thk * 2, Math.max(2, thk));
+  const ds = Math.max(9, Math.floor(barH / 4));
+  const dg = ds * 2 + 2;
+  const dy = y0 + Math.floor((barH - ds) / 2) + 1;
+  [accent, C.gold, C.borderDim].forEach((col, i) => {
+    t.fillStyle = col;
+    t.fillRect(x0 + Math.max(18, Math.floor(barH / 2)) + i * dg, dy, ds, ds);
+  });
+  if (title) {
+    t.fillStyle = C.cream;
+    t.font = '600 18px "Microsoft YaHei UI", "Segoe UI", sans-serif';
+    t.textBaseline = "top";
+    t.fillText(title, x0 + Math.max(18, Math.floor(barH / 2)) + 3 * dg + 10, y0 + Math.floor((barH - 20) / 2));
+  }
+}
+
+function renderScene(targetCtx, W, H, dev, tSec, petT, watermark) {
+  const C = PALETTES[state.theme];
+  const heroTxt = `> hello, ${state.name || "world"}`;
+  targetCtx.imageSmoothingEnabled = false;
+  targetCtx.fillStyle = dev === "desktop" ? C.bg : C.bgDeep;
+  targetCtx.fillRect(0, 0, W, H);
+
+  // Dot grid
+  targetCtx.fillStyle = C.gridDot;
+  const step = dev === "desktop" ? 32 : 48;
+  for (let y = 28; y < H - 24; y += step) {
+    for (let x = 28; x < W - 24; x += step) targetCtx.fillRect(x, y, 2, 2);
+  }
+
+  const cycle = tSec % 10.0;
+  let mode = "type", lt = cycle;
+  if (petT > 0) { mode = "happy"; lt = 3.0 - petT; }
+  else if (cycle < 4.0) { mode = "type"; lt = cycle; }
+  else if (cycle < 7.0) { mode = "happy"; lt = cycle - 4.0; }
+  else if (cycle < 9.2) { mode = "sleep"; lt = cycle - 7.0; }
+  else { mode = "wake"; lt = cycle - 9.2; }
+
+  const drawCrabBlock = (cx, deskY, sc, kbSc, heartSc) => {
+    const clawdY = deskY - sc * 10 - Math.round(sc * 1.1);
+    let kbS = KB.base;
+    if (mode === "type") {
+      const hi = Math.floor(lt * 7.5), left = hi % 2 === 0;
+      drawSprite(targetCtx, left ? CLAWD.typeL : CLAWD.typeR, cx, clawdY + (hi % 2 === 1 ? 4 : 0), sc, { O: C.borderHi, E: C.eye });
+      kbS = left ? KB.left : KB.right;
+    } else if (mode === "happy") {
+      const b = lt < 0.45 ? -Math.round(Math.sin((lt / 0.45) * Math.PI) * sc * 1.1) : 0;
+      drawSprite(targetCtx, CLAWD.happy, cx, clawdY + b, sc, { O: C.borderHi, E: C.eye, P: C.blush });
+      drawSprite(targetCtx, HEART7, cx + sc * 13.8, clawdY - sc * 2.2 + Math.round(Math.sin(tSec * 3.2) * 6), heartSc, { "#": C.heart });
+    } else if (mode === "sleep") {
+      drawSprite(targetCtx, CLAWD.sleep, cx, clawdY + Math.round(sc * 0.5) + (Math.floor(lt * 1.4) % 2 ? 4 : 0), sc, { O: C.borderHi, E: C.eye });
+      drawSprite(targetCtx, ZSM, cx + sc * 13.2, clawdY + sc, Math.max(5, Math.round(sc * 0.35)), { "#": C.muted });
+      drawSprite(targetCtx, ZLG, cx + sc * 15.2, clawdY - sc * 1.8, Math.max(6, Math.round(sc * 0.4)), { "#": C.gold });
+    } else {
+      const jy = -Math.round(Math.sin(Math.min(1, lt / 0.6) * Math.PI) * sc * 2.1);
+      drawSprite(targetCtx, CLAWD.surprised, cx, clawdY + jy, sc, { O: C.borderHi, E: C.eye });
+      drawSprite(targetCtx, EXCL, cx + sc * 6, clawdY - sc * 4.8, Math.max(6, Math.round(sc * 0.45)), { "#": C.gold });
+    }
+    if (kbSc > 0) {
+      drawSprite(targetCtx, kbS, cx + Math.round(sc * 1.3), deskY - kbSc * 6, kbSc, { D: C.kbDark, K: C.cup, Y: C.gold, B: C.kbBase });
+    }
+  };
+
+  if (dev === "desktop") {
+    targetCtx.textBaseline = "top";
+    if (state.topLeft) {
+      targetCtx.fillStyle = C.borderHi;
+      targetCtx.font = '700 18px "Microsoft YaHei UI", "Segoe UI", sans-serif';
+      targetCtx.fillText(state.topLeft, 70, 14);
+    }
+    if (state.topRight) {
+      targetCtx.fillStyle = C.muted;
+      targetCtx.font = '400 17px "Microsoft YaHei UI", "Segoe UI", sans-serif';
+      targetCtx.fillText(state.topRight, W - 48 - targetCtx.measureText(state.topRight).width, 15);
+    }
+    if (state.topLeft || state.topRight) {
+      targetCtx.fillStyle = C.gridDot; targetCtx.fillRect(70, 44, W - 118, 2);
+    }
+    let sx0, sy0, sx1, sy1, deskY, cx, px, cfx;
+    if (state.showZones) {
+      drawFrame(targetCtx, 70, 54, 870, 524, C.bgCard, C.borderDim, C, state.zone1, C.borderHi, 40);
+      drawFrame(targetCtx, 70, 548, 870, 1026, C.bgCard2, C.borderDim, C, state.zone2, C.gold, 40);
+      drawFrame(targetCtx, 900, 54, W - 48, 1026, C.bgStage, C.borderHi, C, "", C.borderHi, 40);
+      sx0 = 900; sy0 = 54; sx1 = W - 48; sy1 = 1026; deskY = 660; cx = 1240; px = 990; cfx = 1618;
+    } else {
+      drawFrame(targetCtx, 360, 110, 1560, 960, C.bgStage, C.borderHi, C, "", C.borderHi, 42);
+      sx0 = 360; sy0 = 110; sx1 = 1560; sy1 = 960; deskY = 640; cx = 820; px = 480; cfx = 1320;
+    }
+    if (state.showClock) {
+      const d = new Date();
+      const clk = [d.getHours(), d.getMinutes(), d.getSeconds()].map(v => String(v).padStart(2,"0")).join(":");
+      targetCtx.fillStyle = mode === "sleep" ? C.gold : C.green;
+      targetCtx.fillRect(sx1 - 248, sy0 + 16, 10, 10);
+      targetCtx.font = '700 15px Consolas, monospace';
+      targetCtx.fillStyle = C.cream;
+      targetCtx.fillText((mode === "sleep" ? "SLEEP  " : "ONLINE ") + "· " + clk, sx1 - 230, sy0 + 13);
+    }
+    drawSprite(targetCtx, SPARK9, sx0 + 76, sy0 + 142, 6, { "*": C.gold });
+    drawSprite(targetCtx, SPARK5, sx1 - 142, sy0 + 166, 6, { "*": C.orangeHi });
+    targetCtx.fillStyle = C.borderHi; targetCtx.fillRect(sx0 + 48, deskY, sx1 - sx0 - 96, 9);
+    targetCtx.fillStyle = C.orangeDim; targetCtx.fillRect(sx0 + 48, deskY + 9, sx1 - sx0 - 96, 9);
+    drawSprite(targetCtx, PLANT, px, deskY - 90, 9, { G: C.green, L: C.greenHi, B: C.brown, T: C.borderHi });
+    drawSprite(targetCtx, COFFEE, cfx, deskY - 63, 9, { C: C.cup, L: C.coffee, D: C.borderDim });
+    drawCrabBlock(cx, deskY, 20, 11, 9);
+    const scx = (sx0 + sx1) / 2;
+    targetCtx.font = '700 38px Consolas, "Microsoft YaHei UI", monospace';
+    const fullW = targetCtx.measureText(heroTxt + "_").width;
+    targetCtx.fillStyle = C.orangeHi;
+    targetCtx.fillText(heroTxt, Math.round(scx - fullW / 2), deskY + 82);
+    if (Math.floor(tSec * 2) % 2 === 0 || watermark !== null) {
+      targetCtx.fillStyle = C.gold;
+      targetCtx.fillText("_", Math.round(scx - fullW / 2 + targetCtx.measureText(heroTxt).width), deskY + 82);
+    }
+    if (state.tagline) {
+      targetCtx.font = '400 22px "Microsoft YaHei UI", sans-serif';
+      targetCtx.fillStyle = C.muted;
+      targetCtx.fillText(state.tagline, Math.round(scx - targetCtx.measureText(state.tagline).width / 2), deskY + 150);
+    }
+    if (watermark) {
+      targetCtx.font = '400 15px Consolas, monospace';
+      targetCtx.fillStyle = C.borderDim;
+      const wm = "pixeldesk-dark · free preview";
+      targetCtx.fillText(wm, sx1 - 24 - targetCtx.measureText(wm).width, sy1 - 30);
+    }
+  } else if (dev === "iphone") {
+    drawFrame(targetCtx, 78, 948, W - 78, 2088, C.bgStage, C.borderHi, C, "", C.borderHi, 84, 9, 18);
+    const deskY = 1686;
+    drawSprite(targetCtx, SPARK9, 162, 1128, 9, { "*": C.gold });
+    drawSprite(targetCtx, SPARK5, 972, 1176, 9, { "*": C.orangeHi });
+    targetCtx.fillStyle = C.borderHi; targetCtx.fillRect(144, deskY, W - 288, 12);
+    targetCtx.fillStyle = C.orangeDim; targetCtx.fillRect(144, deskY + 12, W - 288, 12);
+    drawSprite(targetCtx, PLANT, 174, deskY - 120, 12, { G: C.green, L: C.greenHi, B: C.brown, T: C.borderHi });
+    drawSprite(targetCtx, COFFEE, 888, deskY - 84, 12, { C: C.cup, L: C.coffee, D: C.borderDim });
+    drawCrabBlock(414, deskY, 27, 15, 14);
+    targetCtx.textBaseline = "top";
+    targetCtx.font = '700 58px Consolas, "Microsoft YaHei UI", monospace';
+    targetCtx.fillStyle = C.orangeHi;
+    const tx = heroTxt + "_";
+    targetCtx.fillText(tx, Math.round((W - targetCtx.measureText(tx).width) / 2), 1815);
+    if (state.tagline) {
+      targetCtx.font = '400 32px "Microsoft YaHei UI", sans-serif';
+      targetCtx.fillStyle = C.muted;
+      targetCtx.fillText(state.tagline, Math.round((W - targetCtx.measureText(state.tagline).width) / 2), 1928);
+    }
+  } else if (dev === "ipad") {
+    drawFrame(targetCtx, 530, 950, 1830, 1830, C.bgStage, C.borderHi, C, "", C.borderHi, 68, 7, 14);
+    const deskY = 1556;
+    drawSprite(targetCtx, SPARK9, 640, 1080, 8, { "*": C.gold });
+    drawSprite(targetCtx, SPARK5, 1660, 1110, 7, { "*": C.orangeHi });
+    targetCtx.fillStyle = C.borderHi; targetCtx.fillRect(620, deskY, 1120, 10);
+    targetCtx.fillStyle = C.orangeDim; targetCtx.fillRect(620, deskY + 10, 1120, 8);
+    drawSprite(targetCtx, PLANT, 670, deskY - 100, 10, { G: C.green, L: C.greenHi, B: C.brown, T: C.borderHi });
+    drawSprite(targetCtx, COFFEE, 1550, deskY - 70, 10, { C: C.cup, L: C.coffee, D: C.borderDim });
+    drawCrabBlock(1018, deskY, 24, 14, 11);
+    targetCtx.textBaseline = "top";
+    targetCtx.font = '700 50px Consolas, "Microsoft YaHei UI", monospace';
+    targetCtx.fillStyle = C.orangeHi;
+    const tx = heroTxt + "_";
+    targetCtx.fillText(tx, Math.round((W - targetCtx.measureText(tx).width) / 2), 1630);
+    if (state.tagline) {
+      targetCtx.font = '400 28px "Microsoft YaHei UI", sans-serif';
+      targetCtx.fillStyle = C.muted;
+      targetCtx.fillText(state.tagline, Math.round((W - targetCtx.measureText(state.tagline).width) / 2), 1712);
+    }
+  } else {
+    drawSprite(targetCtx, SPARK9, 88, 368, 8, { "*": C.gold });
+    drawCrabBlock(192, 776, 32, 0, 16);
+    targetCtx.fillStyle = C.borderHi; targetCtx.fillRect(136, 776, W - 272, 8);
+    targetCtx.textBaseline = "top";
+    targetCtx.font = '700 44px Consolas, "Microsoft YaHei UI", monospace';
+    targetCtx.fillStyle = C.orangeHi;
+    const tx = heroTxt + "_";
+    targetCtx.fillText(tx, Math.round((W - targetCtx.measureText(tx).width) / 2), 824);
+  }
+}
+
+// Live Preview Loop
+const DEV_DIMS = {
+  desktop: [1920, 1080],
+  iphone: [1206, 2622],
+  ipad: [2360, 2360],
+  watch: [832, 992]
+};
+const liveCanvas = document.getElementById("liveCanvas");
+const lctx = liveCanvas.getContext("2d");
+const off = document.createElement("canvas");
+const octx = off.getContext("2d");
+let petT = 0, lastNow = performance.now();
+
+liveCanvas.addEventListener("click", () => { petT = 2.8; });
+liveCanvas.addEventListener("mousemove", () => { if (petT < 0.2) petT = 1.6; });
+
+function tick(now) {
+  const dt = Math.min(0.1, (now - lastNow) / 1000);
+  lastNow = now;
+  if (petT > 0) petT = Math.max(0, petT - dt);
+  const [W, H] = DEV_DIMS[state.device];
+  if (off.width !== W || off.height !== H) {
+    off.width = W; off.height = H;
+    const scale = Math.min(920 / W, 440 / H);
+    liveCanvas.width = Math.round(W * scale);
+    liveCanvas.height = Math.round(H * scale);
+    document.getElementById("resLabel").textContent = `${W} × ${H}`;
+  }
+  renderScene(octx, W, H, state.device, now / 1000, petT, false);
+  lctx.clearRect(0, 0, liveCanvas.width, liveCanvas.height);
+  lctx.drawImage(off, 0, 0, liveCanvas.width, liveCanvas.height);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// Export Helpers
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function safeSlug(s) {
+  return (s || "world").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff_-]+/g, "-").slice(0, 20) || "world";
+}
+
+function openProModal() {
+  document.getElementById("proModal").classList.add("open");
+}
+
+document.getElementById("btnFreePng").addEventListener("click", () => {
+  const prevTheme = state.theme;
+  state.theme = "terracotta";
+  const exp = document.createElement("canvas");
+  exp.width = 1920; exp.height = 1080;
+  renderScene(exp.getContext("2d"), 1920, 1080, "desktop", 5.0, 2.0, true);
+  state.theme = prevTheme;
+  exp.toBlob(b => {
+    downloadBlob(b, `pixeldesk-free-desktop-${safeSlug(state.name)}.png`);
+    showToast(lang === "zh" ? "已下载免费版基础桌面图！" : "Downloaded free Terracotta desktop PNG!");
+  }, "image/png");
+});
+
+document.getElementById("btnProPng").addEventListener("click", () => {
+  if (!isPro) return openProModal();
+  const [W, H] = DEV_DIMS[state.device];
+  const exp = document.createElement("canvas");
+  exp.width = W; exp.height = H;
+  renderScene(exp.getContext("2d"), W, H, state.device, 5.0, 2.0, false);
+  exp.toBlob(b => {
+    downloadBlob(b, `pixeldesk-pro-${state.device}-${state.theme}-${safeSlug(state.name)}.png`);
+    showToast(lang === "zh" ? "已导出无水印超清 PNG！" : "Exported clean Pro PNG!");
+  }, "image/png");
+});
+
+document.getElementById("btnProLively").addEventListener("click", () => {
+  if (!isPro) return openProModal();
+  const rawHtml = new TextDecoder().decode(Uint8Array.from(atob(LIVELY_TEMPLATE_B64), c => c.charCodeAt(0)));
+  const presetObj = {
+    username: state.name || "world",
+    tagline: state.tagline || "",
+    topLeft: state.topLeft || "",
+    topRight: state.topRight || "",
+    zone1Title: state.zone1 || "",
+    zone2Title: state.zone2 || "",
+    theme: state.theme,
+    showZones: state.showZones,
+    showClock: state.showClock,
+    watermark: false
+  };
+  const customized = rawHtml.replace(
+    /\/\/ __USER_PRESET_MARKER__[\s\S]*?const CFG = \{[\s\S]*?\};/,
+    `const CFG = ${JSON.stringify(presetObj, null, 2)};`
+  );
+  downloadBlob(new Blob([customized], { type: "text/html;charset=utf-8" }), `pixeldesk-lively-${state.theme}-${safeSlug(state.name)}.html`);
+  showToast(lang === "zh" ? "已导出定制版 Lively 动态桌面 HTML！直接拖进 Lively Wallpaper 即可。" : "Exported custom Lively interactive HTML! Drag it into Lively Wallpaper.");
+});
+
+function escXml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function rectsSvg(grid, ox, oy, sc, pal) {
+  let out = [];
+  for (let r = 0; r < grid.length; r++) {
+    for (let c = 0; c < grid[r].length; c++) {
+      const ch = grid[r][c];
+      if (ch !== "." && pal[ch]) out.push(`<rect x="${ox+c*sc}" y="${oy+r*sc}" width="${sc}" height="${sc}" fill="${pal[ch]}"/>`);
+    }
+  }
+  return out.join("");
+}
+
+document.getElementById("btnProAgy").addEventListener("click", () => {
+  if (!isPro) return openProModal();
+  const C = PALETTES[state.theme];
+  const nm = state.name || "world";
+  const body = `hello, ${nm}`;
+  const pal = { O: C.borderHi, E: C.eye, P: C.blush };
+  const n = Math.max(1, body.length);
+  const stepP = Math.min(2.8, 34.0 / n);
+  let curX = 0, xs = [0], css = [], texts = [];
+  const widths = Array.from(body).map(ch => /[一-鿿]/.test(ch) ? 40 : 25);
+  const startPromptX = Math.max(460, Math.round(800 - (50 + widths.reduce((a,b)=>a+b,0) + 22) / 2));
+  const baseX = startPromptX + 50;
+  Array.from(body).forEach((ch, i) => {
+    const sp = +(stepP * (i + 1)).toFixed(2);
+    const hp = +(88 + 0.35 * (n - 1 - i)).toFixed(2);
+    css.push(`.ch${i}{opacity:0;animation:ch${i}A 8.4s linear infinite}@keyframes ch${i}A{0%,${Math.max(0,sp-0.05).toFixed(2)}%{opacity:0}${sp}%,${hp}%{opacity:1}${Math.min(100,hp+0.5).toFixed(2)}%,100%{opacity:0}}`);
+    if (ch !== " ") texts.push(`<text class="ch${i}" x="${baseX + curX}" y="198" fill="${C.borderHi}">${escXml(ch)}</text>`);
+    curX += widths[i]; xs.push(curX);
+  });
+  const endX = xs[xs.length - 1];
+  let ckf = [`0%{transform:translateX(0px);opacity:1}`];
+  for (let i = 1; i <= n; i++) {
+    const p = +(stepP * i).toFixed(2);
+    ckf.push(`${Math.max(0,p-0.05).toFixed(2)}%{transform:translateX(${xs[i-1]}px);opacity:1}${p}%{transform:translateX(${xs[i]}px);opacity:1}`);
+  }
+  ckf.push(`88%{transform:translateX(${endX}px);opacity:1}95%,100%{transform:translateX(0px);opacity:1}`);
+  const homeSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><style>${css.join("")}.cur{animation:cm 8.4s linear infinite}@keyframes cm{${ckf.join("")}}.hop{animation:hp 2.6s ease-in-out infinite}@keyframes hp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}</style><rect width="1600" height="900" fill="${C.bg}"/><g font-family="Consolas,'Microsoft YaHei',monospace" font-weight="700" font-size="42"><text x="${startPromptX}" y="198" fill="${C.orangeHi}">&gt;</text>${texts.join("")}<rect class="cur" x="${baseX}" y="164" width="20" height="36" fill="${C.gold}"/></g><text x="800" y="242" text-anchor="middle" font-family="'Microsoft YaHei',sans-serif" font-size="18" fill="${C.muted}" letter-spacing="2">${escXml(state.tagline)}</text><g class="hop">${rectsSvg(CLAWD.happy, 1244, 212, 13, pal)}</g>${rectsSvg(KB.base, 1245, 336, 9, {D:C.kbDark,K:C.cup,Y:C.gold,B:C.kbBase})}<rect x="1186" y="390" width="298" height="8" fill="${C.borderHi}"/></svg>`;
+  downloadBlob(new Blob([homeSvg], { type: "image/svg+xml;charset=utf-8" }), `pixeldesk-antigravity-home-${safeSlug(nm)}.svg`);
+  showToast(lang === "zh" ? "已导出定制版 Antigravity 同步打字机 home.svg！" : "Exported custom Antigravity typewriter home.svg!");
+});
+
+// 15 Animated Cursors Showcase Cards
+const CURSOR_META = [
+  ["01 Normal", "Arrow", "default", true, CLAWD.idle],
+  ["02 Help", "Help ?", "help", false, CLAWD.surprised],
+  ["03 Working", "Background", "progress", false, CLAWD.typeL],
+  ["04 Busy", "Wait", "wait", true, CLAWD.sleep],
+  ["05 Precision", "Crosshair", "crosshair", false, CLAWD.idle],
+  ["06 Text", "IBeam", "text", false, CLAWD.typeR],
+  ["07 Handwriting", "Pen", "cell", false, CLAWD.typeL],
+  ["08 Unavailable", "Forbidden", "not-allowed", false, CLAWD.sleep],
+  ["09 Vertical", "SizeNS", "ns-resize", false, CLAWD.idle],
+  ["10 Horizontal", "SizeWE", "ew-resize", false, CLAWD.idle],
+  ["11 Diagonal 1", "SizeNWSE", "nwse-resize", false, CLAWD.idle],
+  ["12 Diagonal 2", "SizeNESW", "nesw-resize", false, CLAWD.idle],
+  ["13 Move", "SizeAll", "move", false, CLAWD.happy],
+  ["14 Alternate", "UpArrow", "n-resize", false, CLAWD.surprised],
+  ["15 Link Hand", "Hand Click", "pointer", true, CLAWD.happy]
+];
+const cGrid = document.getElementById("cursorGrid");
+CURSOR_META.forEach(([title, tag, cssCur, isFree, sprite]) => {
+  const card = document.createElement("div");
+  card.className = "c-card";
+  card.style.cursor = cssCur;
+  const cv = document.createElement("canvas");
+  cv.width = 56; cv.height = 44;
+  const cctx = cv.getContext("2d");
+  drawSprite(cctx, sprite, 0, 2, 4, { O: "#D97757", E: "#161514", P: "#FA9EA6" });
+  card.appendChild(cv);
+  const meta = document.createElement("div");
+  meta.innerHTML = `<div class="c-name">${title}</div><div class="c-tag">${tag}</div><div class="${isFree ? 'c-badge-free' : 'c-badge-pro'}">${isFree ? 'FREE SAMPLE' : '🔒 PRO PACK'}</div>`;
+  card.appendChild(meta);
+  cGrid.appendChild(card);
+});
+
+// Bind UI Events
+document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "en" ? "zh" : "en"; applyI18n(); });
+document.querySelectorAll("#deviceTabs .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#deviceTabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.device = btn.dataset.dev;
+  });
+});
+document.querySelectorAll("#paletteGrid .pal-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#paletteGrid .pal-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.theme = btn.dataset.theme;
+  });
+});
+[["inName","name"],["inTagline","tagline"],["inTopL","topLeft"],["inTopR","topRight"],["inZone1","zone1"],["inZone2","zone2"]].forEach(([id, key]) => {
+  document.getElementById(id).addEventListener("input", e => { state[key] = e.target.value; });
+});
+document.getElementById("chkZones").addEventListener("change", e => { state.showZones = e.target.checked; });
+document.getElementById("chkClock").addEventListener("change", e => { state.showClock = e.target.checked; });
+
+["navProBtn","btnOpenKey","btnProCur","btnBuyProCard"].forEach(id => {
+  document.getElementById(id).addEventListener("click", openProModal);
+});
+document.getElementById("btnCloseModal").addEventListener("click", () => document.getElementById("proModal").classList.remove("open"));
+document.getElementById("proModal").addEventListener("click", e => { if (e.target.id === "proModal") e.target.classList.remove("open"); });
+
+document.getElementById("linkGumroad").href = STORE_CONFIG.gumroadUrl;
+document.getElementById("linkKofi").href = STORE_CONFIG.kofiUrl;
+document.getElementById("linkCnPay").href = STORE_CONFIG.cnPayUrl;
+
+document.getElementById("btnVerifyKey").addEventListener("click", async () => {
+  const raw = document.getElementById("inProKey").value.trim().toUpperCase();
+  const msg = document.getElementById("keyMsg");
+  if (!raw) { msg.textContent = lang === "zh" ? "请输入兑换码" : "Please enter a key."; return; }
+  const digest = await sha256Hex(raw);
+  if (STORE_CONFIG.validKeyHashes.includes(digest)) {
+    isPro = true;
+    localStorage.setItem("pixeldesk_pro_unlocked", "1");
+    applyI18n();
+    document.getElementById("proModal").classList.remove("open");
+    showToast(lang === "zh" ? "🎉 Pro 已成功解锁！现在可以无水印导出全部 4 套配色与动态文件啦。" : "🎉 Pro Unlocked! All watermark-free exports & 4 palettes are now open.");
+  } else {
+    msg.textContent = lang === "zh" ? "兑换码无效，请核对后重试。" : "Invalid license key. Please double check.";
+  }
+});
+
+applyI18n();
+</script>
+</body>
+</html>

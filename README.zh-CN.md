@@ -5,7 +5,7 @@
 **复古像素小蟹暗夜工作台套件 · 8 端统一 · 在线自定义昵称与文案**
 
 [![在线定制试玩](https://img.shields.io/badge/✨_在线定制试玩-输入你的名字实时看动效!-D97757?style=for-the-badge)](https://xinchuzhi.github.io/pixeldesk-dark/)
-[![获取 Pro 完整版](https://img.shields.io/badge/🛒_解锁_Pro_完整全家桶-¥5_/_$1.99+-F2C478?style=for-the-badge&labelColor=1B1918)](https://ifdian.net/a/yesmola)
+[![获取 Pro 完整版](https://img.shields.io/badge/🛒_解锁_Pro_完整全家桶-¥5_买断秒发-F2C478?style=for-the-badge&labelColor=1B1918)](https://ifdian.net/a/yesmola)
 [![English README](https://img.shields.io/badge/English-README.md-76C686?style=for-the-badge&labelColor=1B1918)](README.md)
 
 <br/>
@@ -53,7 +53,7 @@
 
 ## 🆓 Free 免费体验版 vs 🔥 Pro 8 端商业完整版
 
-| 权益内容 | Free 免费版（GitHub 开源） | Pro 完整全家桶（¥5 / $1.99+ 买断） |
+| 权益内容 | Free 免费版（GitHub 开源） | Pro 完整全家桶（¥5 一次买断） |
 | :--- | :---: | :---: |
 | 在线定制站实时预览（4 套配色均可试玩） | ✅ | ✅ |
 | 经典暖陶橙桌面静态图下载 | ✅（带水印） | ✅ **全端无水印超清导出** |
@@ -69,9 +69,7 @@
 
 ### 👉 一次买断，秒发全套 8 端资源 + 离线无限自定义器
 
-[![爱发电国内购买](https://img.shields.io/badge/🇨🇳_爱发电_/_国内购买-¥5_自动发货-D97757?style=for-the-badge)](https://ifdian.net/a/yesmola)
-[![Gumroad海外购买](https://img.shields.io/badge/🌍_Gumroad_海外购买-$1.99+-F2C478?style=for-the-badge&labelColor=1B1918)](https://gumroad.com/l/pixeldesk-dark-pro)
-[![Ko-fi支持](https://img.shields.io/badge/☕_Ko--fi_打赏支持-Buy_a_Coffee-76C686?style=for-the-badge&labelColor=1B1918)](https://ko-fi.com/pixeldesk)
+[![爱发电立即解锁](https://img.shields.io/badge/⚡_爱发电立即解锁_Pro-¥5_·_微信/支付宝/PayPal-D97757?style=for-the-badge)](https://ifdian.net/a/yesmola)
 
 </div>
 
